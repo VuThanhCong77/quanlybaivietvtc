@@ -76,7 +76,7 @@ button:focus-visible {
     box-sizing: border-box;
 
     /* Màu nền */
-    background: rgba(243, 243, 216, 0.747);
+    background: #ffffff;
  }
 
 main {
