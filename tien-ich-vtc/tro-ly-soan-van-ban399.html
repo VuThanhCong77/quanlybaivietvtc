@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý soạn thảo văn bản Đảng - Chuẩn Quy định 399-QĐ/TW</title>
+<style>
+:root{--blue:#a6192e;--navy:#7a1120;--pale:#fdf2f4;--line:#e5d3d6;--ink:#241a1c;--muted:#6e5b5e;--bg:#f8f5f6;--gold:#d4af37}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:linear-gradient(110deg,#8b1224,#b81d33);color:white;padding:18px max(18px,calc((100% - 1480px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid var(--gold)}
+header h1{font-size:21px;margin:0;letter-spacing:.02em}header p{margin:3px 0 0;color:#ffe6ea;font-size:13px}
+.wrap{max-width:1480px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(122,17,32,.05)}
+.sidebar{padding:16px;height:max-content}.sidebar h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 6px 10px}
+.nav button,.template button{width:100%;border:0;background:transparent;text-align:left;padding:9px 11px;border-radius:7px;color:var(--ink);cursor:pointer;font-size:13.5px}
+.nav button:hover,.nav button.active,.template button:hover{background:var(--pale);color:var(--blue);font-weight:700}
+.template{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.template button{border:1px solid var(--line);min-height:48px;background:#fff;font-size:12.5px;line-height:1.3;padding:7px 9px}
+main{min-width:0}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;margin-bottom:14px}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);padding:8px 13px;border-radius:7px;font-weight:600;font-size:13.5px}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:hover{filter:brightness(.96)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+.editor{padding:18px}.editor h2{font-size:17px;margin:0 0 14px;color:var(--navy);border-bottom:1px solid var(--line);padding-bottom:8px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.meta-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+label{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:4px;text-transform:uppercase}
+input,select,textarea{width:100%;border:1px solid #d1bfc2;border-radius:6px;padding:8px 10px;font:15px Arial;color:var(--ink);background:white}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{resize:vertical;min-height:460px;line-height:1.65;padding:18px;font-family:"Times New Roman",serif;font-size:15.5pt}
+.sidecard{padding:15px;height:max-content;margin-bottom:12px}.sidecard h3{font-size:14.5px;margin:0 0 8px;color:var(--navy)}.sidecard p{font-size:12.5px;color:var(--muted);margin:5px 0 10px}
+.status{display:inline-block;background:#fff8e1;color:#8a6200;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:bold;border:1px solid #f0d78c}
+.small{font-size:12px;color:var(--muted)}.field{margin-bottom:10px}
+.aiout{white-space:pre-wrap;background:#fdf8f9;border:1px dashed #cfaeb3;padding:10px;border-radius:7px;font-size:12.5px;min-height:54px;max-height:220px;overflow-y:auto}
+.badge-info{background:#f0f6ff;border:1px solid #c2dbff;color:#14498a;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:12px;line-height:1.45}
+footer{max-width:1480px;margin:0 auto 24px;padding:0 16px;color:var(--muted);font-size:12px;line-height:1.5}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:center;justify-content:center;padding:16px}
+.modal{background:white;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;border-radius:10px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.a4-preview{background:white;border:1px solid #ccc;padding:20mm 15mm 20mm 30mm;font-family:"Times New Roman",serif;font-size:14pt;line-height:1.45;color:#000;box-shadow:0 0 10px rgba(0,0,0,.08)}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}.sidebar{order:2}.workspace{grid-template-columns:1fr}.meta-3{grid-template-columns:1fr}}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.meta{grid-template-columns:1fr}.toolbar button{flex:1}}
+@media print{body{background:white}.sidebar,.toolbar,.sidecard,header,footer,.meta,.meta-3,.badge-info,.editor h2,.small{display:none!important}.wrap,.workspace{display:block;margin:0;padding:0}.panel{border:0;box-shadow:none}.editor{padding:0}textarea{border:0;min-height:0;height:auto;overflow:visible;padding:0;color:black}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SOẠN THẢO VĂN BẢN</h1>
+    <p>Chuẩn hóa thể loại, thẩm quyền &amp; thể thức theo Quy định số 399-QĐ/TW ngày 09/01/2026 của Ban Bí thư</p>
+  </div>
+  <div><span class="status">CHUẨN QĐ 399-QĐ/TW (2026)</span></div>
+</header>
+
+<div class="wrap">
+<aside class="panel sidebar">
+  <h3>Nhóm công tác Đảng</h3>
+  <div class="nav" id="nav">
+    <button class="active" data-cat="all">▦ Tất cả thể loại văn bản</button>
+    <button data-cat="lanhdao">▣ Lãnh đạo, chỉ đạo chung</button>
+    <button data-cat="kiemtra">▣ Kiểm tra, giám sát, kỷ luật</button>
+    <button data-cat="tochuc">▣ Tổ chức, cán bộ, đảng viên</button>
+    <button data-cat="tuyengiao">▣ Tuyên giáo, dân vận</button>
+    <button data-cat="vanphong">▣ Hành chính, văn phòng cấp ủy</button>
+    <button data-cat="tonghop">▣ Báo cáo, sơ kết, tổng kết</button>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <h3>Mẫu chuẩn (19 thể loại QĐ 399)</h3>
+  <div class="template" id="templates"></div>
+  <p class="small" style="margin-top:10px">Lưu ý: Thẩm quyền ban hành từng thể loại văn bản phải tuân thủ đúng Điều 4 – Điều 22 Quy định số 399-QĐ/TW.</p>
+</aside>
+
+<main>
+<div class="panel toolbar">
+  <button class="primary" id="newDoc">＋ Tạo mới</button>
+  <button id="previewBtn">👁 Xem trước A4</button>
+  <button id="exportDoc">⬇ Xuất file Word (.doc)</button>
+  <button id="saveDoc">💾 Lưu dự thảo</button>
+  <button id="loadDoc">📂 Mở bản lưu</button>
+  <button id="printDoc">🖨 In</button>
+</div>
+
+<div class="workspace">
+<section class="panel editor">
+  <h2>1. Thành phần thể thức đầu văn bản (Điều 24 – Điều 29 QĐ 399)</h2>
+  <div id="authNotice" class="badge-info">
+    <strong>Thẩm quyền &amp; Ký hiệu:</strong> Chọn thể loại văn bản để hệ thống tự động gợi ý ký hiệu viết tắt và kiểm tra thẩm quyền ban hành theo Quy định 399-QĐ/TW.
+  </div>
+
+  <div class="meta">
+    <div class="field">
+      <label>Cơ quan cấp trên trực tiếp (nếu có)</label>
+      <input id="parentAgency" value="ĐẢNG BỘ THÀNH PHỐ HẢI PHÒNG" placeholder="VD: ĐẢNG BỘ THÀNH PHỐ HẢI PHÒNG">
+    </div>
+    <div class="field">
+      <label>Tiêu ngữ (Cỡ 15pt, in hoa, đậm, gạch chân)</label>
+      <input id="party" value="ĐẢNG CỘNG SẢN VIỆT NAM" readonly style="background:#f9f9f9;font-weight:bold">
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="field">
+      <label>Cơ quan / Tổ chức ban hành (Cỡ 13pt, in hoa, đậm)</label>
+      <input id="agency" value="ĐẢNG ỦY PHƯỜNG LƯU KIẾM" placeholder="VD: ĐẢNG ỦY PHƯỜNG LƯU KIẾM">
+    </div>
+    <div class="field">
+      <label>Địa danh, ngày tháng năm (Cỡ 14pt, in nghiêng)</label>
+      <input id="date" value="Lưu Kiếm, ngày … tháng … năm 2026" placeholder="Địa danh, ngày … tháng … năm …">
+    </div>
+  </div>
+
+  <div class="meta-3">
+    <div class="field">
+      <label>Thể loại văn bản (Điều 3 QĐ 399)</label>
+      <select id="doctype">
+        <optgroup label="Văn bản lãnh đạo, chỉ đạo &amp; quy định">
+          <option value="Nghị quyết" data-abbr="NQ">Nghị quyết (-NQ/...)</option>
+          <option value="Quyết định" data-abbr="QĐ">Quyết định (-QĐ/...)</option>
+          <option value="Chỉ thị" data-abbr="CT">Chỉ thị (-CT/...)</option>
+          <option value="Kết luận" data-abbr="KL">Kết luận (-KL/...)</option>
+          <option value="Quy chế" data-abbr="QC">Quy chế (-QC/...)</option>
+          <option value="Quy định" data-abbr="QĐ">Quy định (-QĐ/...)</option>
+          <option value="Hướng dẫn" data-abbr="HD">Hướng dẫn (-HD/...)</option>
+        </optgroup>
+        <optgroup label="Văn bản điều hành, phối hợp &amp; tổng hợp">
+          <option value="Báo cáo" data-abbr="BC" selected>Báo cáo (-BC/...)</option>
+          <option value="Kế hoạch" data-abbr="KH">Kế hoạch (-KH/...)</option>
+          <option value="Chương trình" data-abbr="CTr">Chương trình (-CTr/...)</option>
+          <option value="Đề án" data-abbr="ĐA">Đề án (-ĐA/...)</option>
+          <option value="Phương án" data-abbr="PA">Phương án (-PA/...)</option>
+          <option value="Tờ trình" data-abbr="TTr">Tờ trình (-TTr/...)</option>
+          <option value="Công văn" data-abbr="CV">Công văn (-CV/...)</option>
+          <option value="Thông báo" data-abbr="TB">Thông báo (-TB/...)</option>
+          <option value="Biên bản" data-abbr="BB">Biên bản (-BB/...)</option>
+          <option value="Đề cương" data-abbr="ĐC">Đề cương (-ĐC/...)</option>
+          <option value="Thư" data-abbr="Thư">Thư</option>
+          <option value="Giấy giới thiệu" data-abbr="GGT">Giấy giới thiệu (-GGT/...)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ký hiệu cơ quan ban hành</label>
+      <input id="agencyAbbr" value="ĐU" placeholder="VD: ĐU, BTVĐU, UBKTĐU, VPĐU">
+    </div>
+    <div class="field">
+      <label>Số và ký hiệu văn bản (Cỡ 13pt)</label>
+      <input id="number" value="Số …-BC/ĐU" placeholder="Số …-BC/ĐU">
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="field">
+      <label>Độ mật / Độ khẩn (nếu có)</label>
+      <select id="security">
+        <option value="">Không mật / Thường</option>
+        <option value="MẬT">MẬT</option>
+        <option value="TỐI MẬT">TỐI MẬT</option>
+        <option value="TUYỆT MẬT">TUYỆT MẬT</option>
+        <option value="KHẨN">KHẨN</option>
+        <option value="THƯỢNG KHẨN">THƯỢNG KHẨN</option>
+        <option value="HỎA TỐC">HỎA TỐC</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Trích yếu nội dung văn bản (Cỡ 14pt, in đậm)</label>
+      <input id="subject" value="kết quả thực hiện nhiệm vụ công tác quý … năm 2026" placeholder="Nhập trích yếu (viết thường sau tên loại, trừ Công văn viết 'Về việc ...')">
+    </div>
+  </div>
+
+  <h2>2. Nội dung &amp; Thể thức phần kết thúc (Điều 30 – Điều 35 QĐ 399)</h2>
+  <textarea id="content" spellcheck="true">I. ĐẶC ĐIỂM TÌNH HÌNH
+1. Thuận lợi
+
+2. Khó khăn, hạn chế
+
+
+II. KẾT QUẢ THỰC HIỆN
+1. Công tác lãnh đạo, chỉ đạo
+
+2. Kết quả thực hiện các nhiệm vụ trọng tâm
+
+3. Đánh giá chung (ưu điểm, hạn chế, nguyên nhân)
+
+
+III. NHIỆM VỤ, GIẢI PHÁP THỜI GIAN TỚI
+1. Nhiệm vụ trọng tâm
+
+2. Giải pháp chủ yếu
+
+
+IV. KIẾN NGHỊ, ĐỀ XUẤT (nếu có)
+
+
+Nơi nhận:
+- Ban Thường vụ Thành ủy (để báo cáo),
+- Các chi bộ trực thuộc,
+- Lưu Văn phòng Đảng ủy.
+
+T/M BAN THƯỜNG VỤ
+BÍ THƯ
+(Ký tên, đóng dấu)
+
+Nguyễn Văn A</textarea>
+  <div class="small" style="margin-top:8px">
+    <strong>Quy chuẩn trình bày theo QĐ 399-QĐ/TW:</strong> Khổ A4 (210x297mm); Lề trên 20-25mm, dưới 20-25mm, trái 30-35mm, phải 15-20mm; Phông chữ Times New Roman (Unicode); Nội dung cỡ 14pt, giãn dòng 1.2–1.3 (Exactly 18–20pt), thụt đầu dòng 10–12,7mm.
+  </div>
+</section>
+
+<aside>
+  <div class="panel sidecard">
+    <h3>Kiểm tra chuẩn QĐ 399-QĐ/TW</h3>
+    <div id="checks" class="small">Nhấn nút bên dưới để rà soát lỗi thể thức, ký hiệu, dấu câu và thẩm quyền ký.</div>
+    <button class="primary" id="checkDoc" style="width:100%;margin-top:10px">✔ Rà soát thể thức QĐ 399</button>
+  </div>
+
+  <div class="panel sidecard">
+    <h3>Trợ lý AI soạn thảo</h3>
+    <p>Tạo câu lệnh chuẩn hóa theo văn phong hành chính của Đảng.</p>
+    <div class="field">
+      <label>Tác vụ hỗ trợ</label>
+      <select id="aitask">
+        <option value="outline">Lập đề cương chi tiết theo mẫu Đảng</option>
+        <option value="draft">Soạn thảo nội dung văn bản</option>
+        <option value="review">Rà soát thể thức &amp; thuật ngữ Đảng</option>
+        <option value="formal">Chuẩn hóa văn phong chính trị - hành chính</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Dữ liệu đầu vào / Căn cứ</label>
+      <textarea id="aiinput" style="min-height:95px;font-family:Arial;font-size:13px" placeholder="Nhập căn cứ, số liệu, mục tiêu, thời gian..."></textarea>
+    </div>
+    <button id="makePrompt" style="width:100%">Tạo câu lệnh AI</button>
+    <div class="aiout" id="aiout" style="margin-top:8px">Câu lệnh chuẩn sẽ hiển thị tại đây...</div>
+    <button id="copyPrompt" style="width:100%;margin-top:8px">📋 Sao chép câu lệnh</button>
+  </div>
+
+  <div class="panel sidecard">
+    <h3>Lưu trữ cục bộ</h3>
+    <p id="savedInfo">Chưa có bản lưu trong trình duyệt.</p>
+    <button id="clearSaved" style="width:100%">🗑 Xóa bản lưu</button>
+  </div>
+</aside>
+</div>
+</main>
+</div>
+
+<div class="modal-bg" id="previewModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;color:var(--navy)">Xem trước thể thức trang A4 (Chuẩn QĐ 399-QĐ/TW)</h3>
+      <button onclick="$('previewModal').style.display='none'">✕ Đóng</button>
+    </div>
+    <div id="previewContent" class="a4-preview"></div>
+  </div>
+</div>
+
+<footer>
+  <b>Căn cứ quy định hiện hành:</b> Quy định số 399-QĐ/TW ngày 09/01/2026 của Ban Bí thư Trung ương Đảng về thể loại, thẩm quyền ban hành và thể thức văn bản của Đảng (thay thế Quy định số 66-QĐ/TW ngày 06/02/2017) và Hướng dẫn số 05-HD/VPTW của Văn phòng Trung ương Đảng.<br>
+  <i>Lưu ý nghiệp vụ:</i> Khi xuất file Word (.doc), hệ thống tự động định dạng bảng đầu trang không viền, căn giữa tiêu ngữ, kẻ đường gạch ngang/dấu sao (*), đặt đúng cỡ chữ (13pt, 14pt, 11pt) và lề chuẩn A4.
+</footer>
+
+<script>
+const authRules = {
+  "Nghị quyết": "Thẩm quyền: Đại hội, Ban Chấp hành, Ban Thường vụ cấp ủy, Chi bộ. Ký hiệu: -NQ/... (không dùng dấu hai chấm sau chữ Số).",
+  "Quyết định": "Thẩm quyền: Ban Chấp hành, Ban Thường vụ, Thường trực cấp ủy, UBKT và các cơ quan tham mưu giúp việc (theo thẩm quyền). Ký hiệu: -QĐ/...",
+  "Chỉ thị": "Thẩm quyền: Ban Chấp hành, Ban Thường vụ cấp ủy. (Lưu ý: Cấp cơ sở/Chi bộ không ban hành Chỉ thị theo QĐ 399). Ký hiệu: -CT/...",
+  "Kết luận": "Thẩm quyền: Ban Chấp hành, Ban Thường vụ, Thường trực cấp ủy, UBKT. Ký hiệu: -KL/...",
+  "Quy chế": "Thẩm quyền: Ban Chấp hành, Ban Thường vụ cấp ủy, UBKT. Ký hiệu: -QC/...",
+  "Quy định": "Thẩm quyền: Ban Chấp hành, Ban Thường vụ cấp ủy. Ký hiệu: -QĐ/...",
+  "Hướng dẫn": "Thẩm quyền: Ban Thường vụ, UBKT, các ban đảng và Văn phòng cấp ủy. Ký hiệu: -HD/...",
+  "Báo cáo": "Thẩm quyền: Các cấp ủy, tổ chức đảng, cơ quan tham mưu giúp việc của Đảng. Ký hiệu: -BC/...",
+  "Kế hoạch": "Thẩm quyền: Các cấp ủy, tổ chức đảng, cơ quan tham mưu giúp việc của Đảng. Ký hiệu: -KH/...",
+  "Chương trình": "Thẩm quyền: Các cấp ủy, tổ chức đảng, cơ quan tham mưu giúp việc của Đảng. Ký hiệu: -CTr/...",
+  "Đề án": "Thẩm quyền: Ban Chấp hành, Ban Thường vụ, các cơ quan tham mưu giúp việc. Ký hiệu: -ĐA/...",
+  "Phương án": "Thẩm quyền: Các cấp ủy, tổ chức đảng, cơ quan của Đảng. Ký hiệu: -PA/...",
+  "Tờ trình": "Thẩm quyền: Ban Thường vụ, Thường trực cấp ủy, tổ chức đảng cấp dưới, cơ quan tham mưu trình cấp trên. Ký hiệu: -TTr/...",
+  "Công văn": "Thẩm quyền: Các cấp ủy, tổ chức đảng, cơ quan của Đảng. Ký hiệu: -CV/... (Trích yếu đặt dưới Số ký hiệu, bắt đầu bằng 'Về việc ...').",
+  "Thông báo": "Thẩm quyền: Các cấp ủy, tổ chức đảng, cơ quan của Đảng. Ký hiệu: -TB/...",
+  "Biên bản": "Thẩm quyền: Đại hội, hội nghị cấp ủy, chi bộ, đoàn kiểm tra/giám sát. Ký hiệu: -BB/...",
+  "Đề cương": "Thẩm quyền: Ban Tuyên giáo và Dân vận, cấp ủy các cấp. Ký hiệu: -ĐC/...",
+  "Thư": "Thẩm quyền: Cấp ủy, Ban Thường vụ gửi cán bộ, đảng viên, nhân dân. Không ghi số ký hiệu hoặc ghi theo quy định riêng.",
+  "Giấy giới thiệu": "Thẩm quyền: Cấp ủy, cơ quan tổ chức, văn phòng cấp ủy. Ký hiệu: -GGT/..."
+};
+
+const templates = [
+  {cat:"lanhdao",name:"Nghị quyết",type:"Nghị quyết",abbr:"NQ",subject:"về phương hướng, nhiệm vụ công tác năm 2026",body:"Căn cứ Điều lệ Đảng Cộng sản Việt Nam;\nCăn cứ Quy chế làm việc của Ban Chấp hành Đảng bộ …;\nXét đề nghị của Ban Thường vụ Đảng ủy,\n\nHỘI NGHỊ BAN CHẤP HÀNH ĐẢNG BỘ …\nQUYẾT NGHỊ:\n\nI. ĐÁNH GIÁ TÌNH HÌNH THỰC HIỆN NHIỆM VỤ NĂM 2025\n1. Kết quả đạt được\n…\n2. Hạn chế, khuyết điểm và nguyên nhân\n…\n\nII. MỤC TIÊU, CHỈ TIÊU, NHIỆM VỤ VÀ GIẢI PHÁP NĂM 2026\n1. Mục tiêu tổng quát\n…\n2. Các chỉ tiêu chủ yếu\n…\n3. Nhiệm vụ và giải pháp trọng tâm\n…\n\nIII. TỔ CHỨC THỰC HIỆN\n1. Ban Thường vụ Đảng ủy chỉ đạo, tổ chức triển khai thực hiện Nghị quyết.\n2. Các chi bộ trực thuộc tổ chức quán triệt, xây dựng kế hoạch thực hiện phù hợp với tình hình thực tế.\n\nNơi nhận:\n- Ban Thường vụ Thành ủy (để báo cáo),\n- Các đồng chí Ủy viên Ban Chấp hành,\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN CHẤP HÀNH\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"lanhdao",name:"Quyết định",type:"Quyết định",abbr:"QĐ",subject:"về việc thành lập …",body:"- Căn cứ Điều lệ Đảng Cộng sản Việt Nam;\n- Căn cứ Quy chế làm việc của Ban Chấp hành Đảng bộ …;\n- Xét đề nghị của …,\n\nBAN THƯỜNG VỤ ĐẢNG ỦY …\nQUYẾT ĐỊNH:\n\nĐiều 1. Thành lập … gồm các đồng chí có tên sau:\n1. Đồng chí …, Chức vụ - Trưởng ban;\n2. Đồng chí …, Chức vụ - Phó Trưởng ban;\n3. Đồng chí …, Chức vụ - Thành viên.\n\nĐiều 2. Nhiệm vụ, quyền hạn của … thực hiện theo quy định của Đảng và phân công của Ban Thường vụ Đảng ủy.\n\nĐiều 3. Văn phòng Đảng ủy, các cơ quan có liên quan và các đồng chí có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nQuyết định này có hiệu lực kể từ ngày ký./.\n\nNơi nhận:\n- Như Điều 3,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"lanhdao",name:"Chỉ thị",type:"Chỉ thị",abbr:"CT",subject:"về tăng cường sự lãnh đạo của Đảng đối với công tác …",body:"Thời gian qua, công tác … đã đạt được nhiều kết quả tích cực. Tuy nhiên, vẫn còn một số tồn tại, hạn chế như: …\nĐể khắc phục hạn chế, nâng cao hiệu quả công tác … trong thời gian tới, Ban Thường vụ … yêu cầu các cấp ủy, tổ chức đảng tập trung lãnh đạo, chỉ đạo thực hiện tốt các nhiệm vụ trọng tâm sau:\n\n1. Tiếp tục quán triệt, tuyên truyền sâu rộng các chủ trương, nghị quyết của Đảng về …\n2. Nâng cao trách nhiệm của người đứng đầu cấp ủy, chính quyền trong việc …\n3. Tăng cường công tác kiểm tra, giám sát việc tổ chức thực hiện.\n\nCác chi bộ, cơ quan, đơn vị trực thuộc tổ chức quán triệt và nghiêm túc triển khai thực hiện Chỉ thị này; định kỳ báo cáo kết quả về Ban Thường vụ (qua Văn phòng Đảng ủy)./.\n\nNơi nhận:\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"lanhdao",name:"Kết luận",type:"Kết luận",abbr:"KL",subject:"của Ban Thường vụ Đảng ủy về …",body:"Tại phiên họp ngày …/…/2026, sau khi nghe … báo cáo và ý kiến thảo luận của các đồng chí Ủy viên Ban Thường vụ, Ban Thường vụ Đảng ủy thống nhất kết luận như sau:\n\n1. Cơ bản thống nhất với nội dung dự thảo báo cáo/đề án do … chuẩn bị.\n2. Giao … tiếp thu ý kiến góp ý tại hội nghị, hoàn chỉnh văn bản trình Ban Thường vụ ký ban hành trước ngày …/…/2026.\n3. Các cấp ủy, tổ chức đảng trực thuộc căn cứ chức năng, nhiệm vụ tổ chức triển khai thực hiện nghiêm túc Kết luận này./.\n\nNơi nhận:\n- Các đồng chí Ủy viên Ban Thường vụ,\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"tochuc",name:"Quy chế",type:"Quy chế",abbr:"QC",subject:"làm việc của Ban Chấp hành Đảng bộ … khóa …, nhiệm kỳ 2025 - 2030",body:"- Căn cứ Điều lệ Đảng Cộng sản Việt Nam;\n- Căn cứ Quy định số 399-QĐ/TW ngày 09/01/2026 của Ban Bí thư;\n- Căn cứ Nghị quyết Đại hội đại biểu Đảng bộ … lần thứ …,\n\nBan Chấp hành Đảng bộ … ban hành Quy chế làm việc nhiệm kỳ 2025 - 2030 như sau:\n\nChương I\nNHIỆM VỤ, QUYỀN HẠN CỦA TẬP THỂ VÀ CÁ NHÂN\n\nĐiều 1. Nhiệm vụ, quyền hạn của Ban Chấp hành Đảng bộ\n…\nĐiều 2. Nhiệm vụ, quyền hạn của Ban Thường vụ Đảng ủy\n…\n\nChương II\nNGUYÊN TẮC VÀ CHẾ ĐỘ LÀM VIỆC\n\nĐiều 3. Nguyên tắc làm việc\nBan Chấp hành Đảng bộ làm việc theo nguyên tắc tập trung dân chủ, tập thể lãnh đạo, cá nhân phụ trách…\n\nChương III\nĐIỀU KHOẢN THI HÀNH\n\nĐiều 4. Tổ chức thực hiện\nBan Thường vụ, các đồng chí Ủy viên Ban Chấp hành và các chi bộ trực thuộc chịu trách nhiệm thi hành Quy chế này./.\n\nNơi nhận:\n- Ban Thường vụ Thành ủy (để báo cáo),\n- Các đồng chí Ủy viên Ban Chấp hành,\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN CHẤP HÀNH\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"tochuc",name:"Quy định",type:"Quy định",abbr:"QĐ",subject:"về phân cấp quản lý cán bộ và bổ nhiệm, giới thiệu cán bộ ứng cử",body:"- Căn cứ Điều lệ Đảng Cộng sản Việt Nam;\n- Căn cứ Quy định của Bộ Chính trị, Ban Bí thư và Thành ủy về công tác cán bộ;\n- Căn cứ Quy chế làm việc của Ban Chấp hành Đảng bộ …,\n\nBan Thường vụ Đảng ủy … quy định về phân cấp quản lý cán bộ như sau:\n\nChương I\nQUY ĐỊNH CHUNG\n\nĐiều 1. Phạm vi điều chỉnh và đối tượng áp dụng\n…\nĐiều 2. Nguyên tắc quản lý cán bộ\n…\n\nChương II\nTRÁCH NHIỆM VÀ THẨM QUYỀN QUẢN LÝ CÁN BỘ\n\nĐiều 3. Thẩm quyền của Ban Thường vụ Đảng ủy\n…\n\nChương III\nĐIỀU KHOẢN THI HÀNH\n\nĐiều 4. Hiệu lực thi hành\nQuy định này có hiệu lực kể từ ngày ký./.\n\nNơi nhận:\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"tochuc",name:"Hướng dẫn",type:"Hướng dẫn",abbr:"HD",subject:"kiểm điểm và đánh giá, xếp loại chất lượng hằng năm đối với tập thể, cá nhân trong hệ thống chính trị",body:"Thực hiện Quy định và Hướng dẫn của cấp trên về kiểm điểm, đánh giá, xếp loại chất lượng hằng năm trong Đảng; Ban Thường vụ Đảng ủy hướng dẫn một số nội dung cụ thể như sau:\n\nI. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\n…\n2. Yêu cầu\n…\n\nII. ĐỐI TƯỢNG, NỘI DUNG VÀ QUY TRÌNH THỰC HIỆN\n1. Đối tượng kiểm điểm, đánh giá\n…\n2. Nội dung kiểm điểm\n…\n3. Quy trình và thời gian tiến hành\n…\n\nIII. TỔ CHỨC THỰC HIỆN\nCác chi bộ trực thuộc nghiêm túc triển khai thực hiện và gửi hồ sơ về Ban Thường vụ Đảng ủy (qua Văn phòng Đảng ủy) trước ngày …/…/2026./.\n\nNơi nhận:\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nPHÓ BÍ THƯ THƯỜNG TRỰC\n(Ký tên, đóng dấu)\n\nTrần Văn B"},
+  {cat:"tonghop",name:"Báo cáo",type:"Báo cáo",abbr:"BC",subject:"kết quả thực hiện nhiệm vụ công tác quý … năm 2026",body:"I. ĐẶC ĐIỂM TÌNH HÌNH\n1. Thuận lợi\n…\n2. Khó khăn, hạn chế\n…\n\nII. KẾT QUẢ THỰC HIỆN\n1. Công tác lãnh đạo, chỉ đạo\n…\n2. Kết quả thực hiện các nhiệm vụ trọng tâm\n…\n3. Đánh giá chung (ưu điểm, hạn chế, nguyên nhân)\n…\n\nIII. NHIỆM VỤ, GIẢI PHÁP THỜI GIAN TỚI\n1. Nhiệm vụ trọng tâm\n…\n2. Giải pháp chủ yếu\n…\n\nIV. KIẾN NGHỊ, ĐỀ XUẤT (nếu có)\n…\n\nNơi nhận:\n- Ban Thường vụ Thành ủy (để báo cáo),\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"lanhdao",name:"Kế hoạch",type:"Kế hoạch",abbr:"KH",subject:"triển khai thực hiện … năm 2026",body:"Thực hiện …; Ban Thường vụ Đảng ủy xây dựng Kế hoạch triển khai thực hiện như sau:\n\nI. MỤC ĐÍCH, YÊU CẦU\n1. Mục đích\n…\n2. Yêu cầu\n…\n\nII. NỘI DUNG, TIẾN ĐỘ THỰC HIỆN\n1. Nội dung công việc\n…\n2. Thời gian thực hiện\n…\n3. Phân công chủ trì, phối hợp\n…\n\nIII. TỔ CHỨC THỰC HIỆN\n1. Các chi bộ trực thuộc xây dựng kế hoạch cụ thể hóa để triển khai thực hiện.\n2. Văn phòng Đảng ủy theo dõi, đôn đốc và tổng hợp báo cáo Ban Thường vụ.\n\nNơi nhận:\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"tochuc",name:"Chương trình",type:"Chương trình",abbr:"CTr",subject:"công tác của Ban Chấp hành Đảng bộ năm 2026",body:"Căn cứ Quy chế làm việc của Ban Chấp hành Đảng bộ …; Ban Chấp hành Đảng bộ xây dựng Chương trình công tác năm 2026 như sau:\n\nI. NHIỆM VỤ TRỌNG TÂM\n1. …\n2. …\n\nII. NỘI DUNG CHƯƠNG TRÌNH CÁC KỲ HỌP TRONG NĂM\n1. Quý I/2026:\n- Hội nghị Ban Chấp hành lần thứ …: Thảo luận, cho ý kiến về …\n2. Quý II/2026:\n- …\n3. Quý III/2026:\n- …\n4. Quý IV/2026:\n- …\n\nIII. TỔ CHỨC THỰC HIỆN\nBan Thường vụ Đảng ủy chuẩn bị nội dung các kỳ họp; các chi bộ trực thuộc nghiêm túc triển khai thực hiện./.\n\nNơi nhận:\n- Ban Thường vụ Thành ủy (để báo cáo),\n- Các đồng chí Ủy viên Ban Chấp hành,\n- Các chi bộ trực thuộc,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN CHẤP HÀNH\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"vanphong",name:"Công văn",type:"Công văn",abbr:"CV",subject:"Về việc đôn đốc báo cáo kết quả thực hiện …",body:"Kính gửi: Các chi bộ trực thuộc Đảng ủy.\n\nThực hiện Kế hoạch số …-KH/ĐU ngày …/…/2026 của Ban Thường vụ Đảng ủy về …;\nĐể kịp thời tổng hợp báo cáo cấp trên theo quy định, Ban Thường vụ Đảng ủy đề nghị các chi bộ trực thuộc triển khai thực hiện một số nội dung sau:\n\n1. Tổ chức rà soát, đánh giá kết quả thực hiện … tại đơn vị.\n2. Xây dựng báo cáo bằng văn bản gửi về Ban Thường vụ Đảng ủy (qua Văn phòng Đảng ủy) trước ngày …/…/2026.\n\nĐề nghị các chi bộ nghiêm túc triển khai thực hiện./.\n\nNơi nhận:\n- Như trên,\n- Thường trực Đảng ủy (để báo cáo),\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nPHÓ BÍ THƯ\n(Ký tên, đóng dấu)\n\nTrần Văn B"},
+  {cat:"vanphong",name:"Thông báo",type:"Thông báo",abbr:"TB",subject:"kết luận của Thường trực Đảng ủy tại cuộc họp giao ban tuần …",body:"Ngày …/…/2026, đồng chí …, Bí thư Đảng ủy chủ trì cuộc họp giao ban Thường trực Đảng ủy. Tham dự cuộc họp có các đồng chí trong Thường trực Đảng ủy và đại diện lãnh đạo các cơ quan liên quan.\nSau khi nghe báo cáo và ý kiến phát biểu của các đại biểu dự họp, đồng chí Bí thư Đảng ủy kết luận như sau:\n\n1. Về công tác xây dựng Đảng:\n…\n2. Về nhiệm vụ phát triển kinh tế - xã hội, quốc phòng - an ninh:\n…\n\nVăn phòng Đảng ủy thông báo để các cơ quan, đơn vị, cá nhân có liên quan biết và tổ chức thực hiện./.\n\nNơi nhận:\n- Các đồng chí trong Thường trực Đảng ủy,\n- Các chi bộ, cơ quan liên quan,\n- Lưu Văn phòng Đảng ủy.\n\nT/L BAN THƯỜNG VỤ\nCHÁNH VĂN PHÒNG\n(Ký tên, đóng dấu)\n\nLê Văn C"},
+  {cat:"vanphong",name:"Tờ trình",type:"Tờ trình",abbr:"TTr",subject:"về việc xin chủ trương …",body:"Kính gửi: Ban Thường vụ Đảng ủy …\n\nThực hiện …; căn cứ …,\nVăn phòng Đảng ủy kính trình Ban Thường vụ Đảng ủy xem xét, cho chủ trương về việc … với các nội dung cụ thể như sau:\n\nI. SỰ CẦN THIẾT VÀ CĂN CỨ\n…\n\nII. NỘI DUNG ĐỀ XUẤT\n1. …\n2. …\n\nIII. KIẾN NGHỊ\nKính trình Ban Thường vụ Đảng ủy xem xét, quyết định./.\n\nNơi nhận:\n- Như trên,\n- Lưu Văn phòng Đảng ủy.\n\nCHÁNH VĂN PHÒNG\n(Ký tên, đóng dấu)\n\nLê Văn C"},
+  {cat:"kiemtra",name:"QĐ Kiểm tra",type:"Quyết định",abbr:"QĐ",subject:"kiểm tra đối với Chi bộ …",body:"- Căn cứ Điều 30 Điều lệ Đảng Cộng sản Việt Nam;\n- Căn cứ Quy định của Ban Chấp hành Trung ương về công tác kiểm tra, giám sát và kỷ luật của Đảng;\n- Căn cứ Chương trình kiểm tra, giám sát năm 2026 của Đảng ủy,\n\nBAN THƯỜNG VỤ ĐẢNG ỦY …\nQUYẾT ĐỊNH:\n\nĐiều 1. Kiểm tra việc lãnh đạo, chỉ đạo và tổ chức thực hiện … đối với Chi bộ …\nMốc thời gian kiểm tra: Từ ngày …/…/2025 đến ngày …/…/2026.\n\nĐiều 2. Thành lập Đoàn kiểm tra gồm các đồng chí có tên sau:\n1. Đồng chí …, Ủy viên Ban Thường vụ, Chủ nhiệm UBKT - Trưởng đoàn;\n2. Đồng chí …, Ủy viên UBKT Đảng ủy - Thành viên;\n3. Đồng chí …, Chuyên viên Văn phòng Đảng ủy - Thư ký.\n\nĐiều 3. Đoàn kiểm tra và Chi bộ … chịu trách nhiệm thi hành Quyết định này.\nQuyết định này có hiệu lực kể từ ngày ký./.\n\nNơi nhận:\n- Như Điều 3,\n- Ủy ban Kiểm tra Đảng ủy,\n- Lưu Văn phòng Đảng ủy.\n\nT/M BAN THƯỜNG VỤ\nBÍ THƯ\n(Ký tên, đóng dấu)\n\nNguyễn Văn A"},
+  {cat:"kiemtra",name:"Biên bản",type:"Biên bản",abbr:"BB",subject:"hội nghị Ban Chấp hành Đảng bộ … lần thứ …",body:"Hôm nay, vào hồi 08 giờ 00 phút, ngày … tháng … năm 2026, tại Hội trường Đảng ủy …\nBan Chấp hành Đảng bộ … tiến hành Hội nghị lần thứ …\n\nI. THÀNH PHẦN THAM DỰ\n1. Chủ trì hội nghị: Đồng chí …, Bí thư Đảng ủy.\n2. Thư ký hội nghị: Đồng chí …, Chánh Văn phòng Đảng ủy.\n3. Đại biểu tham dự: Có mặt …/… đồng chí Ủy viên Ban Chấp hành (vắng mặt: … đồng chí, có lý do: …).\n\nII. NỘI DUNG HỘI NGHỊ\n1. Đồng chí … trình bày dự thảo Báo cáo …\n2. Ý kiến thảo luận của các đại biểu:\n- Đồng chí … phát biểu: …\n- Đồng chí … phát biểu: …\n3. Đồng chí Chủ trì hội nghị kết luận các nội dung đã thảo luận và biểu quyết thông qua (tỷ lệ đạt …%).\n\nBiên bản kết thúc vào hồi 11 giờ 30 phút cùng ngày, đã thông qua trước Hội nghị và nhất trí ký tên./.\n\nTHƯ KÝ HỘI NGHỊ                                 CHỦ TRÌ HỘI NGHỊ\n(Ký, ghi rõ họ tên)                                   (Ký tên, đóng dấu)\n\nLê Văn C                                                 Nguyễn Văn A"},
+  {cat:"tuyengiao",name:"Đề cương",type:"Đề cương",abbr:"ĐC",subject:"tuyên truyền kỷ niệm …",body:"I. MỤC ĐÍCH, Ý NGHĨA\n…\n\nII. NỘI DUNG TUYÊN TRUYỀN\n1. Bối cảnh lịch sử và diễn biến sự kiện\n…\n2. Ý nghĩa lịch sử và bài học kinh nghiệm\n…\n3. Phát huy truyền thống, quyết tâm thực hiện thắng lợi nhiệm vụ chính trị năm 2026\n…\n\nIII. KHẨU HIỆU TUYÊN TRUYỀN\n1. Nhiệt liệt chào mừng …!\n2. Đảng Cộng sản Việt Nam quang vinh muôn năm!\n3. Nước Cộng hòa xã hội chủ nghĩa Việt Nam muôn năm!\n4. Chủ tịch Hồ Chí Minh vĩ đại sống mãi trong sự nghiệp của chúng ta!"}
+];
+
+const $ = id => document.getElementById(id);
+
+function syncNumber() {
+  const sel = $("doctype");
+  const abbr = sel.options[sel.selectedIndex]?.dataset?.abbr || "CV";
+  const agAbbr = $("agencyAbbr").value.trim() || "ĐU";
+  const curNum = $("number").value.trim();
+  const numPart = (curNum.match(/Số\s+([^\s-]+)/i) || [null, "…"])[1];
+  if (sel.value === "Thư") {
+    $("number").value = "";
+    $("number").placeholder = "Thư thường không ghi số ký hiệu";
+  } else {
+    $("number").value = `Số ${numPart}-${abbr}/${agAbbr}`;
+  }
+  $("authNotice").innerHTML = `<strong>Hướng dẫn QĐ 399-QĐ/TW (${sel.value}):</strong> ${authRules[sel.value] || ""}`;
+  if (sel.value === "Công văn" && !$("subject").value.startsWith("Về việc")) {
+    $("subject").value = "Về việc " + $("subject").value.replace(/^[vV]ề việc\s*/, "");
+  } else if (sel.value !== "Công văn" && $("subject").value.startsWith("Về việc ")) {
+    $("subject").value = $("subject").value.replace(/^Về việc\s*/, "");
+  }
+}
+
+$("doctype").addEventListener("change", syncNumber);
+$("agencyAbbr").addEventListener("input", syncNumber);
+
+function applyTemplate(t) {
+  $("doctype").value = t.type;
+  $("subject").value = t.subject;
+  $("content").value = t.body;
+  syncNumber();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderTemplates(cat = "all") {
+  const list = templates.filter(t => cat === "all" || t.cat === cat);
+  $("templates").innerHTML = "";
+  list.forEach(t => {
+    const b = document.createElement("button");
+    b.textContent = t.name;
+    b.onclick = () => applyTemplate(t);
+    $("templates").appendChild(b);
+  });
+}
+
+$("nav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cat]");
+  if (!b) return;
+  document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  renderTemplates(b.dataset.cat);
+});
+renderTemplates();
+syncNumber();
+
+function data() {
+  return Object.fromEntries(["parentAgency", "agency", "party", "number", "date", "doctype", "agencyAbbr", "security", "subject", "content"].map(k => [k, $(k).value]));
+}
+function setData(d) {
+  Object.entries(d || {}).forEach(([k, v]) => { if ($(k)) $(k).value = v; });
+  syncNumber();
+}
+
+$("newDoc").onclick = () => {
+  if (confirm("Tạo văn bản mới? Nội dung chưa lưu sẽ bị thay thế.")) {
+    setData({number: "Số …-BC/ĐU", subject: "", content: ""});
+  }
+};
+$("saveDoc").onclick = () => {
+  localStorage.setItem("dang_doc_399_draft", JSON.stringify(data()));
+  $("savedInfo").textContent = "Đã lưu lúc " + new Date().toLocaleString("vi-VN");
+  alert("Đã lưu dự thảo vào bộ nhớ trình duyệt.");
+};
+$("loadDoc").onclick = () => {
+  const d = localStorage.getItem("dang_doc_399_draft");
+  if (!d) { alert("Chưa tìm thấy bản lưu."); return; }
+  setData(JSON.parse(d));
+  $("savedInfo").textContent = "Đã khôi phục bản lưu gần nhất.";
+};
+$("clearSaved").onclick = () => {
+  if (confirm("Xóa bản lưu trong trình duyệt?")) {
+    localStorage.removeItem("dang_doc_399_draft");
+    $("savedInfo").textContent = "Chưa có bản lưu trong trình duyệt.";
+  }
+};
+
+function buildFormattedHTML(forWord = false) {
+  const d = data();
+  const esc = s => String(s || "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const parent = esc(d.parentAgency).toUpperCase();
+  const agency = esc(d.agency).toUpperCase();
+  const party = esc(d.party).toUpperCase();
+  const num = esc(d.number);
+  const date = esc(d.date);
+  const sec = esc(d.security);
+  const type = esc(d.doctype).toUpperCase();
+  const subject = esc(d.subject);
+  const isLetter = d.doctype === "Công văn";
+
+  // Xử lý định dạng nội dung và phần Nơi nhận + Chữ ký chuẩn QĐ 399
+  const lines = (d.content || "").split("\n");
+  let bodyLines = [];
+  let footerIdx = lines.findIndex(l => /^Nơi nhận\s*:/i.test(l.trim()));
+  let mainPart = footerIdx >= 0 ? lines.slice(0, footerIdx) : lines;
+  let endPart = footerIdx >= 0 ? lines.slice(footerIdx) : [];
+
+  mainPart.forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (/^(Chương\s+[IVXLC]+|PHẦN\s+[IVXLC]+|[IVXLC]+\.\s+)/.test(t)) {
+      bodyLines.push(`<p style="font-weight:bold;text-indent:0;margin:8pt 0 4pt">${esc(t)}</p>`);
+    } else if (/^(Điều\s+\d+\.|[0-9]+\.\s+)/.test(t)) {
+      const m = t.match(/^(Điều\s+\d+\.)(.*)$/);
+      if (m) {
+        bodyLines.push(`<p style="text-indent:10mm;margin:4pt 0"><b>${esc(m[1])}</b>${esc(m[2])}</p>`);
+      } else {
+        bodyLines.push(`<p style="font-weight:bold;text-indent:10mm;margin:4pt 0">${esc(t)}</p>`);
+      }
+    } else if (/^(QUYẾT ĐỊNH:|QUYẾT NGHỊ:|Kính gửi:)/.test(t)) {
+      bodyLines.push(`<p style="text-align:${t.startsWith('Kính gửi')?'left':'center'};font-weight:bold;text-indent:${t.startsWith('Kính gửi')?'10mm':'0'};margin:8pt 0">${esc(t)}</p>`);
+    } else {
+      bodyLines.push(`<p style="text-indent:10mm;margin:3pt 0;text-align:justify">${esc(t)}</p>`);
+    }
+  });
+
+  // Tách Nơi nhận (bên trái, cỡ 11pt) và Quyền hạn/Chức vụ ký (bên phải, cỡ 14pt)
+  let endHTML = "";
+  if (endPart.length > 0) {
+    let noiNhanLines = [];
+    let signLines = [];
+    let inSign = false;
+    endPart.forEach(l => {
+      const t = l.trim();
+      if (!t) return;
+      if (/^(T\/M|T\/L|K\/T|Q\.|BÍ THƯ|PHÓ BÍ THƯ|CHỦ TỊCH|CHÁNH VĂN PHÒNG|TRƯỞNG BAN|CHỦ NHIỆM|CHỦ TRÌ|THỦ TRƯỞNG|ĐẠI DIỆN)/i.test(t)) {
+        inSign = true;
+      }
+      if (inSign) signLines.push(esc(t));
+      else noiNhanLines.push(esc(t));
+    });
+
+    const formattedNoiNhan = noiNhanLines.map((l, idx) =>
+      idx === 0 ? `<div style="font-weight:bold;font-style:italic;font-size:12pt">${l}</div>` : `<div style="font-size:11pt;line-height:1.25">${l}</div>`
+    ).join("");
+
+    const formattedSign = signLines.map((l, idx) => {
+      if (l.startsWith("(")) return `<div style="font-style:italic;font-size:13pt;margin:4pt 0 42pt">${l}</div>`;
+      return `<div style="font-weight:bold;font-size:14pt">${l}</div>`;
+    }).join("");
+
+    endHTML = `
+      <table style="width:100%;border-collapse:collapse;margin-top:16pt;border:none">
+        <tr>
+          <td style="width:52%;vertical-align:top;text-align:left;padding-right:10pt">${formattedNoiNhan}</td>
+          <td style="width:48%;vertical-align:top;text-align:center">${formattedSign}</td>
+        </tr>
+      </table>`;
+  }
+
+  const titleBlock = isLetter
+    ? `<p style="text-align:left;font-size:12pt;margin:10pt 0 12pt;text-indent:10mm">${subject}</p>`
+    : (d.doctype === "Thư"
+        ? `<p style="text-align:center;font-weight:bold;font-size:14pt;margin:14pt 0 2pt">${type}</p><p style="text-align:center;font-weight:bold;font-size:14pt;margin:0 0 6pt">${subject}</p><div style="text-align:center;margin-bottom:12pt">—————</div>`
+        : `<p style="text-align:center;font-weight:bold;font-size:14pt;margin:14pt 0 2pt">${type}</p><p style="text-align:center;font-weight:bold;font-size:14pt;margin:0 0 6pt">${subject}</p><div style="text-align:center;margin-bottom:12pt">—————</div>`);
+
+  return `
+    <table style="width:100%;border-collapse:collapse;margin-bottom:6pt;border:none">
+      <tr>
+        <td style="width:48%;vertical-align:top;text-align:center;font-size:13pt;line-height:1.3">
+          ${parent ? `<div>${parent}</div>` : ""}
+          <div style="font-weight:bold">${agency}</div>
+          <div style="font-weight:bold;margin-top:2pt">*</div>
+          ${num ? `<div style="font-size:13pt;margin-top:4pt">${num}</div>` : ""}
+          ${sec ? `<div style="font-weight:bold;font-size:13pt;margin-top:4pt;border:1px solid #000;display:inline-block;padding:1pt 6pt">${sec}</div>` : ""}
+        </td>
+        <td style="width:52%;vertical-align:top;text-align:center;font-size:14pt;line-height:1.3">
+          <div style="font-weight:bold;text-decoration:underline">${party}</div>
+          <div style="font-style:italic;font-size:14pt;margin-top:16pt;text-align:right">${date}</div>
+        </td>
+      </tr>
+    </table>
+    ${titleBlock}
+    <div style="font-size:14pt;line-height:1.45">${bodyLines.join("")}</div>
+    ${endHTML}
+  `;
+}
+
+$("previewBtn").onclick = () => {
+  $("previewContent").innerHTML = buildFormattedHTML(false);
+  $("previewModal").style.display = "flex";
+};
+
+function exportWord() {
+  const d = data();
+  const contentHTML = buildFormattedHTML(true);
+  const doc = `<!doctype html>
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head><meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 20mm 15mm 20mm 30mm; }
+  body { font-family: "Times New Roman", serif; font-size: 14pt; line-height: 1.4; color: #000; }
+  table, td { border: none; }
+</style>
+</head>
+<body>${contentHTML}</body>
+</html>`;
+  const blob = new Blob(["\ufeff", doc], {type: "application/msword"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const slug = (d.doctype || "van-ban").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-");
+  a.download = `${slug}-chuan-qd399.doc`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$("exportDoc").onclick = exportWord;
+$("printDoc").onclick = () => window.print();
+
+$("checkDoc").onclick = () => {
+  const d = data();
+  const issues = [];
+  if (!d.agency.trim()) issues.push("❌ Thiếu tên cơ quan/tổ chức ban hành văn bản.");
+  if (d.doctype !== "Thư" && !d.number.trim()) issues.push("❌ Thiếu số và ký hiệu văn bản.");
+  if (/Số\s*:/i.test(d.number)) issues.push("⚠️ Theo QĐ 399-QĐ/TW, sau chữ 'Số' KHÔNG dùng dấu hai chấm (viết đúng: Số 01-BC/ĐU).");
+  if (!d.date.trim()) issues.push("❌ Thiếu địa danh, ngày tháng năm ban hành.");
+  if (/ngày\s+0[1-2]\s+tháng/i.test(d.date)) issues.push("⚠️ Chỉ thêm số 0 trước ngày 1, 2 và tháng 1, 2 (nếu cần đúng quy chuẩn ngày tháng của Đảng).");
+  if (!d.subject.trim()) issues.push("❌ Thiếu trích yếu nội dung văn bản.");
+  if (d.doctype === "Công văn" && !/^Về việc\s+/i.test(d.subject.trim())) issues.push("⚠️ Trích yếu của Công văn phải bắt đầu bằng cụm từ 'Về việc ...'.");
+  if (d.doctype !== "Công văn" && /^Về việc\s+/i.test(d.subject.trim())) issues.push("⚠️ Văn bản có tên loại (" + d.doctype + ") không mở đầu trích yếu bằng 'Về việc', viết trực tiếp nội dung trích yếu (thường bắt đầu bằng 'về...').");
+  if (!/Nơi nhận\s*:/i.test(d.content)) issues.push("❌ Thiếu mục 'Nơi nhận:' ở cuối văn bản.");
+  if (!/(T\/M|T\/L|K\/T|BÍ THƯ|CHỦ TỊCH|CHÁNH VĂN PHÒNG|TRƯỞNG BAN|CHỦ NHIỆM)/i.test(d.content)) issues.push("⚠️ Chưa thấy chức vụ, quyền hạn người ký ở cuối văn bản.");
+  if (d.content.trim().length < 60) issues.push("⚠️ Nội dung văn bản còn sơ sài.");
+
+  $("checks").innerHTML = issues.length
+    ? ("<b style='color:#a6192e'>Phát hiện " + issues.length + " điểm cần hoàn thiện theo QĐ 399:</b><ul style='padding-left:18px;margin:6px 0'>" + issues.map(x => "<li style='margin-bottom:4px'>" + x + "</li>").join("") + "</ul>")
+    : "<b style='color:#137333'>✔ Đạt các tiêu chí kiểm tra tự động theo Quy định số 399-QĐ/TW!</b><br><span style='font-size:11.5px'>Vui lòng rà soát lại nội dung chuyên môn và thẩm quyền ký trước khi phát hành chính thức.</span>";
+};
+
+$("makePrompt").onclick = () => {
+  const d = data(), task = $("aitask").value, extra = $("aiinput").value;
+  const labels = {
+    outline: "Lập đề cương chi tiết",
+    draft: "Soạn thảo nội dung dự thảo",
+    review: "Rà soát thể thức, thuật ngữ và tính chặt chẽ",
+    formal: "Chuẩn hóa văn phong chính trị - hành chính của Đảng"
+  };
+  const p = `Bạn là chuyên viên văn phòng cấp ủy, am hiểu sâu sắc Quy định số 399-QĐ/TW ngày 09/01/2026 của Ban Bí thư về thể loại, thẩm quyền ban hành và thể thức văn bản của Đảng.\nNhiệm vụ: ${labels[task]} đối với thể loại "${d.doctype}".\n- Cơ quan ban hành: ${d.parentAgency ? d.parentAgency + " - " : ""}${d.agency}\n- Số, ký hiệu: ${d.number || "Chưa cấp số"}\n- Trích yếu: ${d.subject || "[Chưa có]"}\n- Dữ liệu/yêu cầu bổ sung: ${extra || "Không có"}\n\nNội dung hiện tại:\n${d.content}\n\nYêu cầu bắt buộc:\n1. Tuân thủ nghiêm ngặt bố cục, thuật ngữ, cách viết hoa và thể thức kết thúc theo Quy định số 399-QĐ/TW.\n2. Tuyệt đối không tự bịa đặt số liệu, sự kiện, nghị quyết căn cứ; chỗ thiếu dữ liệu phải ghi rõ [CẦN BỔ SUNG].\n3. Giữ văn phong trang trọng, chuẩn xác, ngắn gọn, rõ trách nhiệm và thời hạn thực hiện.`;
+  $("aiout").textContent = p;
+};
+
+$("copyPrompt").onclick = () => {
+  navigator.clipboard?.writeText($("aiout").textContent)
+    .then(() => alert("Đã sao chép câu lệnh AI vào bộ nhớ tạm."))
+    .catch(() => alert("Vui lòng bôi đen và nhấn Ctrl+C để sao chép."));
+};
+</script>
+</body>
+</html>
