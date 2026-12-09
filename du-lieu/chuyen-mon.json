@@ -1,18 +1,49 @@
 [
-      {
-  "id": "huong-dan-nhap-bieu-vtvl",
-  "title": "Hướng dẫn nhập biểu ví trí việc làm",
-  "desc": "Rà soát nhiệm vụ, hoàn thiện vị trí việc làm, xác định nhu cầu nhân lực và xây dựng phương án biên chế giai đoạn 2027-2031",
-  "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/vtvl.webp",
-  "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/HD-nhap-bieu-VTVL.html",
-  "date": "04-11-2026",
-  "scheduledTime": "",
-  "category": [
-    "Xây dựng Đảng"
-  ],
-  "featured": true,
-  "views": 68
-},
+  {
+    "id": "muc-luc-quy-dinh-so-225-qdtw-ngay-14102026",
+    "title": "Mục lục Quy định số 225-QĐ/TW ngày 14/10/2026",
+    "desc": "Quy định số 225-QĐ/TW của Ban Chấp hành Trung ương Đảng về công tác kiểm tra, giám sát và kỷ luật của Đảng có hiệu lực từ ngày 14/10/2026, thay thế Quy định số 21-QĐ/TW ngày 11/4/2026. Văn bản gồm 7 chương, 35 điều.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/muc-luc-quy-dinh-so-225-qdtw-ngay-14102026.html",
+    "date": "28-10-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+      "Kiểm tra"
+    ],
+    "featured": true,
+    "views": 108
+  },
+  {
+    "id": "muc-luc-quy-dinh-so-212-qdtw-ngay-1782026",
+    "title": "MỤC LỤC QUY ĐỊNH SỐ 212-QĐ/TW NGÀY 17/8/2026",
+    "desc": "Quy định của Bộ Chính trị về kỷ luật tổ chức đảng, đảng viên vi phạm, ban hành ngày 17/8/2026, có hiệu lực kể từ ngày ký, thay thế Quy định số 69-QĐ/TW ngày 06/7/2022 và Quy định số 264-QĐ/TW ngày 14/02/2025.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/muc-luc-quy-dinh-so-212-qdtw-ngay-1782026.html",
+    "date": "28-10-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+      "Kiểm tra"
+    ],
+    "featured": true,
+    "views": 108
+  },
+   {
+    "id": "nguyen-tac-tap-trung-dan-chu-giu-gin-doan-ket-noi-bo-va-trach-nhiem-neu-guong",
+    "title": "Nguyên tắc tập trung dân chủ, giữ gìn đoàn kết nội bộ và trách nhiệm nêu gương",
+    "desc": "Nội dung thực hiện nguyên tắc tập trung dân chủ, giữ gìn đoàn kết nội bộ và trách nhiệm nêu gương cần được xem xét trên ba phương diện: chấp hành nguyên tắc tổ chức và hoạt động của Đảng; xây dựng sự đoàn kết, thống nhất trong tổ chức đảng; thực hiện trách nhiệm, vai trò tiên phong, gương mẫu của cán bộ, đảng viên.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/nguyen-tac-tap-trung-dan-chu-giu-gin-doan-ket-noi-bo-va-trach-nhiem-neu-guong.html",
+    "date": "27-10-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+        "Xây dựng Đảng"
+    ],
+    "featured": true,
+    "views": 90
+  },
       {
   "id": "huong-dan-thuc-hien-sinh-hoat-chi-bo-theo-chi-thi-50",
   "title": "Hướng dẫn thực hiện sinh hoạt chi bộ theo Chỉ thị 50",
@@ -22,8 +53,7 @@
   "date": "10-09-2026",
   "scheduledTime": "",
   "category": [
-    "Xây dựng Đảng",
-    "Chi bộ"
+       "Chi bộ"
   ],
   "featured": true,
   "views": 36
@@ -31,14 +61,13 @@
       {
   "id": "che-do-bao-cao-ve-cong-tac-kiem-tra-giam-sat-va-ky-luat-dang",
   "title": "Chế độ báo cáo về công tác kiểm tra, giám sát và kỷ luật Đảng",
-  "desc": "Để bảo đảm tính kịp thời, chính xác trong công tác tổng hợp, cập nhật dữ liệu báo cáo trên phần mềm quản lý của ngành kiểm tra, đồng thời phục vụ hiệu quả các hội nghị giao ban, sơ kết, tổng kết của Đảng ủy phường; Thường trực Đảng ủy phường đề nghị các đảng bộ, chi bộ trực thuộc thực hiện nghiêm túc chế độ báo cáo tình hình thực hiện nhiệm vụ công tác kiểm tra, giám sát, thi hành kỷ luật Đảng <em>(Số -CV/ĐU, ngày 08/9/2026)</em>",
+  "desc": "Để bảo đảm tính kịp thời, chính xác trong công tác tổng hợp, cập nhật dữ liệu báo cáo trên phần mềm quản lý của ngành kiểm tra, đồng thời phục vụ hiệu quả các hội nghị giao ban, sơ kết, tổng kết của Đảng ủy phường; Thường trực Đảng ủy phường đề nghị các đảng bộ, chi bộ trực thuộc thực hiện nghiêm túc chế độ báo cáo tình hình thực hiện nhiệm vụ công tác kiểm tra, giám sát, thi hành kỷ luật Đảng <em>(Số 452-CV/ĐU, ngày 08/9/2026)</em>",
   "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
   "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/che-do-bao-cao-ve-cong-tac-kiem-tra-giam-sat-va-ky-luat-dang.html",
   "date": "08-09-2026",
   "scheduledTime": "",
   "category": [
-    "Kiểm tra",
-    "Chi bộ"
+      "Chi bộ"
   ],
   "featured": true,
   "views": 36
@@ -52,10 +81,8 @@
   "date": "09-09-2026",
   "scheduledTime": "",
   "category": [
-    "Tin tức",
-    "Chi bộ",
-    "Kiểm tra"
-  ],
+     "Chi bộ"
+     ],
   "featured": true,
   "views": 36
    },
@@ -68,26 +95,26 @@
   "date": "04-09-2026",
   "scheduledTime": "2026-09-04T14:24",
   "category": [
-    "Kiểm tra",
-    "Chi bộ"
+       "Chi bộ"
   ],
   "featured": true,
   "views": 36
 },
-   {
-  "id": "chuong-trinh-hanh-dong-cua-can-bo-duoc-phe-duyet-quy-hoach-chuc-danh-chu-nhiem-uy-ban-kiem-tra-dang-uy-phuong-giam-doc-trung-tam-phuc-vu-hanh-chinh-cong",
-  "title": "Chương trình hành động của cán bộ được phê duyệt quy hoạch",
-  "desc": "Bản thân nhận thức sâu sắc rằng việc được cấp có thẩm quyền đưa vào quy hoạch chức danh Chủ nhiệm Ủy ban Kiểm tra Đảng ủy phường và Giám đốc Trung tâm Phục vụ hành chính công vừa là niềm vinh dự, vừa là trách nhiệm lớn, thể hiện sự quan tâm, tin tưởng của tổ chức đối với quá trình phấn đấu, rèn luyện của bản thân.",
-  "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh-bia/bia3.webp",
-  "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/chuong-trinh-hanh-dong-cua-can-bo-duoc-phe-duyet-quy-hoach-chuc-danh-chu-nhiem-uy-ban-kiem-tra-dang-uy-phuong-giam-doc-trung-tam-phuc-vu-hanh-chinh-cong.html",
-  "date": "26-08-2026",
-  "category": [
-    "Kiểm tra",
-    "Chính trị"
-  ],
-  "featured": true,
-  "views": 18
-},
+{
+    "id": "nang-cao-chat-luong-giam-sat-thuong-xuyen-o-co-so",
+    "title": "NÂNG CAO CHẤT LƯỢNG GIÁM SÁT THƯỜNG XUYÊN Ở CƠ SỞ",
+    "desc": "Giám sát thường xuyên không phải là chờ có sai phạm mới đi tìm nguyên nhân, mà là chủ động nắm tình hình, phát hiện sớm những biểu hiện bất thường, kịp thời nhắc nhở, chấn chỉnh và giúp tổ chức đảng, đảng viên thực hiện tốt hơn nhiệm vụ được giao. Đối với những người làm công tác kiểm tra ở cơ sở, điều quan trọng không chỉ là nắm chắc quy định mà còn phải biết cách tổ chức thực hiện sao cho thiết thực, hiệu quả, phù hợp với điều kiện thực tế của địa phương.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/nang-cao-chat-luong-giam-sat-thuong-xuyen-o-co-so.html",
+    "date": "16-11-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+      "Kiểm tra"
+    ],
+    "featured": true,
+    "views": 68
+  },
    {
   "id": "nang-cao-trach-nhiem-doi-moi-tac-phong-vi-nhan-dan-phuc-vu",
   "title": "Nâng cao trách nhiệm, đổi mới tác phong, vì Nhân dân phục vụ",
@@ -105,7 +132,7 @@
    {
   "id": "hd-danh-gia-kpi",
   "title": "Hướng dẫn đánh giá cán bộ theo KPI",
-  "desc": "Đánh giá cán boojtheo KPI",
+  "desc": "Đánh giá cán bộ theo KPI",
   "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/codang.webp",
   "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/hd-danh-gia-kpi.html",
   "date": "07-08-2026",
