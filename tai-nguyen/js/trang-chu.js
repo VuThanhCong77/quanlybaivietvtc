@@ -282,36 +282,60 @@ async function taiChuyenMucChuyenMon() {
 
         const config = [
             { cat: "Văn phòng", selector: ".o-chuyen-muc.suc-khoe", ulClass: ".ds-van-phong" },
-            { cat: "Xây dựng đảng", selector: ".o-chuyen-muc.tri-tue", ulClass: ".ds-xay-dung-dang" },
+            { cat: "Xây dựng Đảng", selector: ".o-chuyen-muc.tri-tue", ulClass: ".ds-xay-dung-dang" },
             { cat: "Kiểm tra", selector: ".o-chuyen-muc.hanh-phuc", ulClass: ".ds-kiem-tra" },
             { cat: "Chi bộ", selector: ".o-chuyen-muc.tin-anh", ulClass: ".ds-chi-bo" }
         ];
 
         config.forEach(item => {
-            const danhSach = data.filter(d => d.category && d.category.includes(item.cat));
+            const targetCat = item.cat.toLowerCase();
+
+            // Lọc theo chuyên mục (không phân biệt hoa/thường) và đưa bài featured: true lên đầu nếu có
+            const danhSach = data
+                .filter(d => Array.isArray(d.category) && d.category.some(c => String(c).toLowerCase().includes(targetCat)))
+                .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+
             if (danhSach.length === 0) return;
 
             const box = document.querySelector(item.selector);
             if (!box) return;
 
             const top = danhSach[0];
-            const linkTop = box.querySelector(".bai-noi-bat");
-            const imgTop = box.querySelector("img");
-            const titleTop = box.querySelector(".overlay h3");
+            const linksTop = box.querySelectorAll(".bai-noi-bat");
+            const imgTop = box.querySelector(".bai-noi-bat.anh-chinh img");
+            const titleTop = box.querySelector(".bai-noi-bat.tieu-de-chinh h4");
+            const descTop = box.querySelector(".mo-ta-ngan");
 
-            if (linkTop) linkTop.href = top.url;
-            if (imgTop) {
-                imgTop.src = top.image;
-                imgTop.alt = top.title;
+            if (top.url) {
+                linksTop.forEach(a => {
+                    a.href = top.url;
+                });
             }
-            if (titleTop) titleTop.textContent = top.title;
+
+            if (imgTop && top.image) {
+                imgTop.src = top.image;
+                imgTop.alt = top.title || "";
+            }
+
+            if (titleTop && top.title) {
+                titleTop.textContent = top.title;
+            }
+
+            if (descTop) {
+                const tomTat = top.desc || top.summary || top.description || "";
+                descTop.textContent = tomTat;
+                descTop.style.display = tomTat ? "" : "none";
+            }
 
             const ul = box.querySelector(item.ulClass);
             if (ul) {
                 ul.innerHTML = "";
                 danhSach.slice(1).forEach(subItem => {
                     const li = document.createElement("li");
-                    li.innerHTML = `<a href="${subItem.url}">${subItem.title}</a>`;
+                    const a = document.createElement("a");
+                    a.href = subItem.url || "#";
+                    a.textContent = subItem.title || "";
+                    li.appendChild(a);
                     ul.appendChild(li);
                 });
             }
@@ -320,7 +344,6 @@ async function taiChuyenMucChuyenMon() {
         console.error("Lỗi tải chuyên mục chuyên môn:", err);
     }
 }
-
 
 /* ==========================================================
    4. KHU VUC: TIM KIEM NOI DUNG TRONG TRANG
@@ -910,3 +933,4 @@ document.addEventListener("DOMContentLoaded", function () {
         initBannerLienKet();
     }
 })();
+
