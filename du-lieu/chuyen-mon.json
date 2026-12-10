@@ -4,7 +4,7 @@
     "title": "Quy định số 225-QĐ/TW ngày 14/10/2026",
     "desc": "Quy định số 225-QĐ/TW của Ban Chấp hành Trung ương Đảng về công tác kiểm tra, giám sát và kỷ luật của Đảng có hiệu lực từ ngày 14/10/2026, thay thế Quy định số 21-QĐ/TW ngày 11/4/2026. Văn bản gồm 7 chương, 35 điều.",
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
-    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/Quyy-dinh-225.html",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/Quy-dinh-225.html",
     "date": "28-10-2026",
     "author": "Vũ Thành Công",
     "scheduledTime": "",
@@ -221,7 +221,7 @@
   "date": "26-06-2026",
   "category": [
     "Tin tức",
-    "Xây dựng đảng"
+    "Văn phòng"
   ],
   "featured": true,
   "views": 18
@@ -273,7 +273,12 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/chi-bo.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/Hdsinhhoatchibo50.html",
     "date": "10-06-2026",
-    "category": "[Hướng dẫn, Chi bộ]"
+    "category": [
+      "Hướng dẫn",
+      "Chi bộ"
+    ],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Định hướng dư luận xã hội",
@@ -281,7 +286,11 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/xay-dung-dang.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/dinhhuongduluan.html",
     "date": "10-06-2026",
-    "category": "[Xây dựng đảng]"
+    "category": [
+      "Xây dựng đảng"
+    ],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Hướng dẫn kiểm tra, giám sát ở chi bộ",
@@ -289,7 +298,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra-dang.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/HDkiemtragiamsatchibo.html",
     "date": "10-06-2026",
-    "category": "[Kiểm tra, Hướng dẫn, Chi bộ]"
+    "category": ["Kiểm tra", "Hướng dẫn", "Chi bộ"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Hướng dẫn kê khai tài sải, thu nhập",
@@ -297,7 +308,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra-dang.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/huongdankekhaitaisan.html",
     "date": "10-06-2026",
-    "category": "[Kiểm tra, Hướng dẫn]"
+    "category": ["Kiểm tra", "Hướng dẫn"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Quy định số 19-QĐ/TW",
@@ -305,7 +318,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/xay-dung-dang.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/qd19_2026.html",
     "date": "10-06-2026",
-    "category": "[Xây dựng đảng, Quy định]"
+    "category": ["Xây dựng đảng", "Quy định"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Nhìn lại chặng đường những năm qua",
@@ -313,7 +328,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/van-phong-cap-uy.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/nhungnamqua.html",
     "date": "08-02-2026",
-    "category": "[Văn phòng, Chính trị]"
+    "category": ["Văn phòng", "Chính trị"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Biên niên sự kiện",
@@ -321,7 +338,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/luuky2.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/bienniensukien.html",
     "date": "10-06-2026",
-    "category": "[Biên niên sự kiện]"
+    "category": ["Biên niên sự kiện"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Thanh tra nhân dân cơ quan",
@@ -329,7 +348,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/quychedanchu.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/thanhtranhandan.html",
     "date": "10-06-2026",
-    "category": "[Thanh tra nhân dân]"
+    "category": ["Thanh tra nhân dân"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Quy định số 212-QĐ/TW",
@@ -337,7 +358,9 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/codang.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/tin-tuc/quy-dinh-212-qd-tw-ky-luat-dang.html",
     "date": "03-08-2026",
-    "category": "[Kiểm tra, Quy định]"
+    "category": ["Kiểm tra", "Quy định"],
+    "featured": true,
+    "views": 108
   },
   {
     "title": "Điều lệ",
@@ -345,6 +368,8 @@
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/codang.webp",
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/dieu-le-dang.html",
     "date": "10-06-2026",
-    "category": "[Xây dựng đảng, Điều lệ]"
+    "category": ["Xây dựng đảng", "Điều lệ"],
+    "featured": true,
+    "views": 108
   }
 ]
