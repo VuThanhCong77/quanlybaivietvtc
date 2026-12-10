@@ -1,10 +1,10 @@
 [
   {
     "id": "muc-luc-quy-dinh-so-225-qdtw-ngay-14102026",
-    "title": "Mục lục Quy định số 225-QĐ/TW ngày 14/10/2026",
+    "title": "Quy định số 225-QĐ/TW ngày 14/10/2026",
     "desc": "Quy định số 225-QĐ/TW của Ban Chấp hành Trung ương Đảng về công tác kiểm tra, giám sát và kỷ luật của Đảng có hiệu lực từ ngày 14/10/2026, thay thế Quy định số 21-QĐ/TW ngày 11/4/2026. Văn bản gồm 7 chương, 35 điều.",
     "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/kiem-tra.webp",
-    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/muc-luc-quy-dinh-so-225-qdtw-ngay-14102026.html",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/Quyy-dinh-225.html",
     "date": "28-10-2026",
     "author": "Vũ Thành Công",
     "scheduledTime": "",
@@ -81,7 +81,7 @@
   "date": "09-09-2026",
   "scheduledTime": "",
   "category": [
-     "Chi bộ"
+     "Kiểm tra"
      ],
   "featured": true,
   "views": 36
@@ -95,7 +95,7 @@
   "date": "04-09-2026",
   "scheduledTime": "2026-09-04T14:24",
   "category": [
-       "Kiểm tra"
+       "Chi bộ"
   ],
   "featured": true,
   "views": 36
@@ -178,8 +178,7 @@
   "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/huong-dan-tao-cuoc-hop-so-tay-dang-vien-dien-tu.html",
   "date": "24-07-2026",
   "category": [
-    "Xây dựng đảng",
-    "Chi bộ"
+        "Chi bộ"
   ],
   "featured": true,
   "views": 18
@@ -207,25 +206,12 @@
   "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/mot-so-nhiem-vu-cua-dang-bo-chi-bo-co-so-chi-bo-truc-thuoc-ve-cong-tac-kiem-tra-giam-sat.html",
   "date": "15-07-2026",
   "category": [
-    "Kiểm tra",
-    "Chi bộ"
+      "Chi bộ"
   ],
   "featured": true,
   "views": 18
 },
-  {
-  "id": "bai-phat-bieu-cua-dong-chi-dang-uy-vien-phuong-luu-kiem",
-  "title": "Bài phát biểu của đồng chí Đảng ủy viên phường Lưu Kiếm",
-  "desc": "Tại Hội nghị công bố Quyết định thành lập Chi bộ, chỉ định Chi ủy, Bí thư, Phó Bí thư Chi bộ và công bố Tổ trưởng Tổ dân phố sau sắp xếp, sáp nhập",
-  "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/chi-bo.webp",
-  "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/tong-hop/bai-phat-bieu-cua-dong-chi-dang-uy-vien-phuong-luu-kiem.html",
-  "date": "01-07-2026",
-  "category": [
-    "Chi bộ"
-  ],
-  "featured": true,
-  "views": 18
-},
+ 
   {
   "id": "mot-so-quy-dinh-moi-cua-dang",
   "title": "Một số quy định mới của Đảng",
@@ -276,8 +262,7 @@
     "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/tong-hop/quy-trinh-giai-quyet-don-thu.html",
     "date": "16-01-2026",
     "category": [
-      "Kiểm tra",
-      "Văn phòng"
+      "Kiểm tra"
     ],
     "featured": true,
     "views": 18
