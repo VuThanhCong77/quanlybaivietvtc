@@ -1,20 +1,36 @@
 [
   {
-  "id": "dong-long-va-se-chia-cung-chung-buoc",
-  "title": "Đồng lòng và sẻ chia cùng chung bước ",
-  "desc": "Điều đáng buồn trong một cơ quan không hẳn là thiếu thốn cơ sở vật chất, không hẳn là công việc khó khăn hay áp lực lớn, mà đôi khi lại là những người cùng làm việc, cùng chung một mái nhà cơ quan, cùng chia sẻ trách nhiệm lại không thể chia sẻ với nhau một chút khó khăn, nhường nhau một chút lợi ích và giữ cho nhau một chút tình đồng chí, đồng nghiệp.",
-  "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/dong-long.webp",
-  "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/doi-song/dong-long-va-se-chia-cung-chung-buoc.html",
-  "date": "10-12-2026",
-  "author": "Vũ Thành Công",
-  "scheduledTime": "",
-  "category": [
-    "Đồng chí",
-    "Chính trị"
-  ],
-  "featured": true,
-  "views": 108
-},
+    "id": "chao-nam-moi-2027-chuc-mung-nam-moi",
+    "title": "CHÀO NĂM MỚI 2027 – CHÚC MỪNG NĂM MỚI!",
+    "desc": "Một năm cũ đang dần khép lại, năm mới 2027 đang đến với bao niềm tin, hy vọng và những khởi đầu tốt đẹp.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/chuc-mung-nam-moi-2027.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/tong-hop/chao-nam-moi-2027-chuc-mung-nam-moi.html",
+    "date": "11-12-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "2027-01-01T07:30",
+    "category": [
+      "Đời sống",
+      "Chúc mừng"
+    ],
+    "featured": true,
+    "views": 0
+  },
+  {
+    "id": "dong-long-va-se-chia-cung-chung-buoc",
+    "title": "Đồng lòng và sẻ chia cùng chung bước ",
+    "desc": "Điều đáng buồn trong một cơ quan không hẳn là thiếu thốn cơ sở vật chất, không hẳn là công việc khó khăn hay áp lực lớn, mà đôi khi lại là những người cùng làm việc, cùng chung một mái nhà cơ quan, cùng chia sẻ trách nhiệm lại không thể chia sẻ với nhau một chút khó khăn, nhường nhau một chút lợi ích và giữ cho nhau một chút tình đồng chí, đồng nghiệp.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/dong-long.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/doi-song/dong-long-va-se-chia-cung-chung-buoc.html",
+    "date": "10-12-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+      "Đồng chí",
+      "Chính trị"
+    ],
+    "featured": true,
+    "views": 108
+  },
   {
     "id": "khi-tam-tri-khai-mo-bat-dau-tu-nhung-dieu-gian-di",
     "title": "KHI TÂM TRÍ KHAI MỞ – BẮT ĐẦU TỪ NHỮNG ĐIỀU GIẢN DỊ",
@@ -2032,19 +2048,19 @@
     "featured": true,
     "views": 68
   },
-   {
-  "id": "bai-phat-bieu-cua-dong-chi-dang-uy-vien-phuong-luu-kiem",
-  "title": "Bài phát biểu của đồng chí Đảng ủy viên phường Lưu Kiếm",
-  "desc": "Tại Hội nghị công bố Quyết định thành lập Chi bộ, chỉ định Chi ủy, Bí thư, Phó Bí thư Chi bộ và công bố Tổ trưởng Tổ dân phố sau sắp xếp, sáp nhập",
-  "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/chi-bo.webp",
-  "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/tong-hop/bai-phat-bieu-cua-dong-chi-dang-uy-vien-phuong-luu-kiem.html",
-  "date": "01-07-2026",
-  "category": [
-    "Tin tức"
-  ],
-  "featured": true,
-  "views": 18
-},
+  {
+    "id": "bai-phat-bieu-cua-dong-chi-dang-uy-vien-phuong-luu-kiem",
+    "title": "Bài phát biểu của đồng chí Đảng ủy viên phường Lưu Kiếm",
+    "desc": "Tại Hội nghị công bố Quyết định thành lập Chi bộ, chỉ định Chi ủy, Bí thư, Phó Bí thư Chi bộ và công bố Tổ trưởng Tổ dân phố sau sắp xếp, sáp nhập",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/chi-bo.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/tong-hop/bai-phat-bieu-cua-dong-chi-dang-uy-vien-phuong-luu-kiem.html",
+    "date": "01-07-2026",
+    "category": [
+      "Tin tức"
+    ],
+    "featured": true,
+    "views": 18
+  },
   {
     "id": "canh-giac-truoc-cac-thu-doan-lua-dao-tren-khong-gian-mang",
     "title": "Cảnh giác trước các thủ đoạn lừa đảo trên không gian mạng",
