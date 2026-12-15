@@ -673,19 +673,122 @@ textarea:focus-visible {
 }
 
 /* =========================================================
-   14. RESPONSIVE TABLET
+   14. RESPONSIVE TABLET (769px - 1024px & <= 1024px)
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+    /* 1. Khung bài viết & Khoảng cách lề */
+    .trang-bai-viet {
+        width: min(100% - 40px, 960px);
+        padding: 32px 0 50px;
+    }
+
+    /* 2. Tiêu đề & Nội dung dễ đọc hơn trên màn hình trung bình */
+    .header-bai-viet h1 {
+        font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    }
+
+    .noi-dung-bai-viet {
+        font-size: 1.05rem;
+        line-height: 1.7; /* Sửa lại từ 1.1 ở bản gốc để chữ không bị dính dòng */
+    }
+
+    /* 3. Giảm chiều cao ảnh bìa & video để cân đối khung nhìn tablet */
+    .anh-bia {
+        margin: 22px 0;
+    }
+
+    .anh-bia img {
+        max-height: 400px;
+    }
+
+    .video-container video {
+        max-height: 400px;
+    }
+
+    /* 4. Thanh công cụ bài viết tự động xuống dòng & dễ bấm cảm ứng */
+    .cong-cu-bai-viet,
+    .cong-cu-cuoi {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .btn-tool,
+    .btn-action,
+    .cong-cu-bai-viet button {
+        min-height: 42px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+
+    /* 5. Bảng biểu cuộn ngang mượt mà trên tablet nếu nhiều cột */
+    .noi-dung-bai-viet table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 6. Bố cục Bài viết nổi bật & Cột phải (Sidebar) */
     .bai-viet-noi-bat-layout {
         grid-template-columns: 1fr;
+        width: min(100% - 40px, 960px);
+        gap: 20px;
     }
 
     .cot-phai {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    /* 7. Khu vực góp ý */
+    .gop-y {
+        width: min(100% - 40px, 960px);
+        padding: 22px;
+    }
+
+    /* 8. Bài viết liên quan */
+    .bai-viet-lien-quan {
+        margin: 45px 0 35px;
+    }
+
+    .related-item {
+        gap: 16px;
+        padding: 12px;
+    }
+
+    .related-thumb {
+        width: 145px;
+        height: 98px;
+    }
+
+    .related-title {
+        font-size: 1.18rem;
+    }
+
+    .related-desc {
+        font-size: 0.95rem;
+        -webkit-line-clamp: 2;
     }
 }
+
+/* Tinh chỉnh riêng cho Tablet đặt dọc (769px đến 900px) */
+@media (min-width: 769px) and (max-width: 900px) {
+    .luoi-bai-viet-trang-chu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tac-gia {
+        padding: 16px;
+    }
+
+    .tac-gia img {
+        width: 76px;
+        height: 76px;
+    }
+           }
+       
 
 /* =========================================================
    15. RESPONSIVE ĐIỆN THOẠI
