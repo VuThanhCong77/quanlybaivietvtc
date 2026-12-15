@@ -2032,3 +2032,128 @@ html[data-theme="dark"] .nghiep-vu-dang .bai-noi-bat.tieu-de-chinh:hover h4,
 html[data-theme="dark"] .nghiep-vu-dang .danh-sach-bai a:hover {
     color: #38bdf8;
 }
+
+/* =========================================================
+   24. RESPONSIVE MÁY TÍNH BẢNG (TABLET: 769px -> 1024px)
+========================================================= */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    /* 1. Tối ưu nền toàn trang (tránh lỗi giật/vỡ ảnh trên iPad/Tablet) */
+    body.trang-chu-body {
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center top;
+    }
+
+    /* 2. Căn chỉnh lề và khoảng cách các khối */
+    main {
+        width: calc(100% - 32px);
+        padding: 16px 0;
+    }
+
+    section {
+        margin: 48px 0;
+    }
+
+    /* 3. Thanh tiện ích: căn giữa gọn gàng, hỗ trợ cuộn ngang nếu thiếu chỗ */
+    .thanh-tien-ich {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+    }
+
+    /* 4. Khu vực Hero: tối ưu tỷ lệ hiển thị */
+    .hero-noi-dung {
+        gap: 16px;
+    }
+
+    .hero-banner {
+        width: 52%;
+        max-height: 360px;
+    }
+
+    .hero-van-ban {
+        width: 48%;
+    }
+
+    .hero-van-ban h1 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    /* 5. Lưới khám phá, dự án, thành viên: chia 2-3 cột cân đối */
+    .luoi-kham-pha,
+    .luoi-du-an {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .thanh-vien-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* 6. Khối theo lĩnh vực: thu gọn chiều cao ảnh để cân đối */
+    .khung-linh-vuc {
+        gap: 18px;
+    }
+
+    .anh-bai-viet {
+        height: 230px;
+    }
+
+    /* 7. Khối Nghiệp vụ công tác Đảng: thu nhỏ cột ảnh để chữ rộng rãi hơn */
+    .nghiep-vu-dang .bai-noi-bat-ngang {
+        grid-template-columns: 165px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    /* 8. Bộ banner liên kết: chuyển từ 4 cột sang 2 cột cho rõ nét */
+    .banner-lien-ket-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .banner-lien-ket-controls {
+        display: flex;
+    }
+
+    /* 9. Khung nhạc iframe: giảm chiều cao phù hợp màn hình tablet */
+    section.am-nhac iframe {
+        height: 720px;
+    }
+
+    /* 10. Footer: chia 2 cột đều nhau */
+    .noi-dung-chan-trang {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+/* Tối ưu riêng cho Máy tính bảng đặt DỌC (Portrait: 769px -> 900px) */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    .hero-noi-dung {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-banner,
+    .hero-van-ban {
+        width: 100%;
+    }
+
+    .hero-nut {
+        justify-content: center;
+    }
+
+    /* Chuyển khối lĩnh vực sang 1 cột trên tablet màn hình dọc hẹp */
+    .khung-linh-vuc {
+        grid-template-columns: 1fr;
+    }
+}
