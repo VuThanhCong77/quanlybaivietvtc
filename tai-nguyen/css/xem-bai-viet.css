@@ -202,7 +202,7 @@ textarea:focus-visible {
 .noi-dung-bai-viet {
     color: var(--mau-chu);
     font-size: 1.1rem;
-    line-height: 1.1;
+    line-height: 1.65;
 }
 
 .noi-dung-bai-viet p {
@@ -215,7 +215,7 @@ textarea:focus-visible {
 .noi-dung-bai-viet h4 {
     margin: 20px 0 12px;
     color: var(--mau-chinh);
-    line-height: 1.2;
+    line-height: 1.65;
 }
 
 .noi-dung-bai-viet h2 {
