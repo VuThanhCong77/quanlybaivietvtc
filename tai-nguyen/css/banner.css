@@ -85,3 +85,54 @@
         padding: 8px 10px !important;
     }
 }
+
+/* =========================================================
+   ÉP ẢNH HERO SLIDER PHỦ ĐẦY CHIỀU NGANG TRÊN TABLET
+========================================================= */
+@media (max-width: 1024px) {
+    .hero-slider,
+    .hero-slides {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        overflow: visible !important;
+    }
+
+    .hero-slide {
+        position: absolute !important;
+        inset: 0;
+        width: 100% !important;
+        height: auto !important;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .hero-slide.active {
+        position: relative !important;
+        inset: auto;
+        width: 100% !important;
+        height: auto !important;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .hero-slide img,
+    .hero-slides img,
+    .hero-slider img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        flex: none !important;
+        object-fit: cover !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        margin: 0 !important;
+        display: block;
+    }
+}
