@@ -134,7 +134,7 @@ main{padding:22px 0 50px}.section-kicker{display:flex;align-items:center;gap:10p
 'use strict';
 const DATA_URL='https://vuthanhcong77.github.io/quanlybaivietvtc/du-lieu/bai-viet.json';
 const $=id=>document.getElementById(id);
-const state={all:[],filtered:[],category:'all',page:1,pageSize:9,query:'',sort:'newest'};
+const state={all:[],filtered:[],category:'all',page:1,pageSize:12,query:'',sort:'newest'};
 const clean=s=>String(s??'').trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateValue=s=>{const m=clean(s).match(/^(\d{2})-(\d{2})-(\d{4})$/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0};
@@ -146,7 +146,7 @@ const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmln
 const img=(a,alt)=>`<img src="${esc(image(a)||fallback)}" alt="${esc(alt||a.title)}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
 function articleLink(a){return esc(a.url)}
 function renderLead(){
- const items=state.all.filter(valid).slice(0,4);
+ const items=state.all.filter(valid).slice(0,5);
  if(!items.length){$('leadArea').innerHTML='<div class="error">Chưa có bài viết để hiển thị.</div>';return}
  const first=items[0], rest=items.slice(1);
  $('leadArea').innerHTML=`<a class="leadmain" href="${articleLink(first)}">${img(first)}<div class="leadcontent"><span class="tag">${esc(cats(first)[0]||'Bài viết')}</span><h1>${esc(first.title)}</h1><p>${esc(first.desc||'')}</p><div class="meta">${esc(first.author||'Vũ Thành Công')} &nbsp;·&nbsp; ${dateText(first.date)}</div></div></a><div class="leadside">${rest.map(a=>`<a class="sidelead" href="${articleLink(a)}">${img(a)}<div><span class="smalltag">${esc(cats(a)[0]||'Bài viết')}</span><h3>${esc(a.title)}</h3><div class="meta">${dateText(a.date)}</div></div></a>`).join('')}</div>`;
