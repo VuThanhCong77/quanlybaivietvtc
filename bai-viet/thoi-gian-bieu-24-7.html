@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087fb5">
+<title>Thời gian biểu cá nhân 24/7</title>
+<style>
+:root{--blue:#087fb5;--blue2:#0b9bd1;--ink:#183244;--muted:#647887;--bg:#f3f7fa;--line:#dce7ee;--green:#16865b;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Segoe UI",sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#075985,#0799c9);color:white;padding:30px 20px 26px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}header p{margin:0;color:#e4f5fc}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #ffffff55;background:#ffffff18;border-radius:30px;padding:6px 12px;font-size:13px}
+main{padding:22px 0 48px}.intro{background:#e7f4fa;border-left:4px solid var(--blue);padding:14px 17px;border-radius:9px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);padding:15px;border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:25px;color:var(--blue)}.stat span{font-size:13px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #18324408}
+.panel h2{font-size:20px;margin:0 0 14px}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.bar{height:10px;background:#e8eff3;border-radius:20px;overflow:hidden;margin:10px 0 16px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#0b9bd1,#16865b);transition:width .2s}
+.task{display:flex;gap:11px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid #edf2f5}.task:last-child{border:0}.task input{width:18px;height:18px;margin-top:3px;accent-color:var(--green);flex:none}.task label{cursor:pointer;flex:1}.task.done label{text-decoration:line-through;color:#82919b}
+.day{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}.day summary{list-style:none;cursor:pointer;padding:14px 15px;background:#f8fbfd;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700}.day summary::-webkit-details-marker{display:none}.day summary:after{content:"＋";color:var(--blue);font-size:20px}.day[open] summary:after{content:"−"}
+.tag{font-size:12px;color:var(--blue);font-weight:600;background:#e8f5fb;border-radius:20px;padding:4px 9px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}td{padding:10px 12px;border-top:1px solid #edf2f5;vertical-align:top}td:first-child{width:125px;font-weight:700;color:#126d98;white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.week div{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfe}.week b{display:block;color:var(--blue);margin-bottom:3px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:600;cursor:pointer}button.secondary{background:#e8f1f5;color:#24536b}button:hover{filter:brightness(.96)}
+.note{color:var(--muted);font-size:13px}.quote{text-align:center;padding:22px;background:#eaf5fa;border-radius:12px;color:#075985;font-weight:700;font-size:19px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:1fr}.panel{padding:14px}td:first-child{width:105px}header{padding-top:24px}}
+@media print{body{background:white}.actions,button{display:none!important}.panel,.day{box-shadow:none;break-inside:avoid}header{background:#087fb5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.day{break-inside:avoid}}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    flex: 0 0 auto;
+
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column; /* Ép chữ xếp theo chiều dọc */
+}
+
+.logo-text em {
+    display: block;
+    font-style: italic;
+    font-size: 0.85em; /* Tùy chỉnh kích thước dòng dưới */
+}
+</style>
+
+</head>
+<body>
+<header><div class="wrap">
+      <div class="logo">
+        <a class="brand" href="https://vuthanhcong77.github.io/quanlybaivietvtc/index.html" aria-label="Vũ Thành Công - Trang chủ">
+     <img src="https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/icons/icon192.webp" alt="Logo">
+        </a>
+<h1>THỜI GIAN BIỂU 24/7</h1>
+ </div>
+</div></header>
+<main class="wrap">
+<div class="intro"><b>Nguyên tắc sử dụng:</b> Đây là lịch tham khảo linh hoạt. Ưu tiên lịch công tác, cuộc họp và nhiệm vụ kiểm tra, giám sát thực tế; không cố bù mọi việc bằng cách cắt thời gian ngủ hoặc thời gian dành cho gia đình.</div>
+<div class="stats">
+<div class="stat"><strong>7,5 giờ</strong><span>Ngủ và phục hồi</span></div>
+<div class="stat"><strong>8 giờ</strong><span>Khung công tác cơ quan</span></div>
+<div class="stat"><strong>30–45′</strong><span>Vận động mỗi ngày</span></div>
+<div class="stat"><strong>3 việc</strong><span>Nhiệm vụ quan trọng/ngày</span></div>
+</div>
+<section class="panel">
+<div class="progress-head"><h2>✓ Bảng kiểm tra cuối ngày</h2><b id="count">0/9 hoàn thành</b></div>
+<div class="bar"><div id="progress"></div></div>
+<div id="dailyTasks">
+<div class="task"><input type="checkbox" id="t1"><label for="t1">Thức dậy đúng giờ, vận động buổi sáng</label></div>
+<div class="task"><input type="checkbox" id="t2"><label for="t2">Có mặt tại cơ quan lúc 07:30</label></div>
+<div class="task"><input type="checkbox" id="t3"><label for="t3">Hoàn thành 3 nhiệm vụ quan trọng nhất</label></div>
+<div class="task"><input type="checkbox" id="t4"><label for="t4">Dành thời gian nghiên cứu nghiệp vụ UBKT</label></div>
+<div class="task"><input type="checkbox" id="t5"><label for="t5">Ăn uống đúng giờ, nghỉ trưa đầy đủ</label></div>
+<div class="task"><input type="checkbox" id="t6"><label for="t6">Vận động và chăm sóc sức khỏe</label></div>
+<div class="task"><input type="checkbox" id="t7"><label for="t7">Dành thời gian chất lượng cho gia đình</label></div>
+<div class="task"><input type="checkbox" id="t8"><label for="t8">Viết bài, quản lý website hoặc học tập</label></div>
+<div class="task"><input type="checkbox" id="t9"><label for="t9">Đi ngủ lúc 22:00</label></div>
+</div>
+<div class="actions"><button id="reset">Đặt lại checklist</button><button class="secondary" onclick="window.print()">In thời gian biểu</button></div>
+<p class="note">Trạng thái đánh dấu được lưu trên trình duyệt của thiết bị này. Nên đặt lại vào đầu ngày mới.</p>
+</section>
+<section class="panel"><h2>⏰ Lịch sinh hoạt chi tiết</h2>
+<details class="day" open><summary><span>05:30 – 07:30 · Khởi động ngày mới</span><span class="tag">Sức khỏe</span></summary><table>
+<tr><td>05:30–05:40</td><td>Thức dậy, vệ sinh cá nhân, uống nước.</td></tr><tr><td>05:40–06:10</td><td>Đi bộ, tập thể dục nhẹ, hít thở.</td></tr><tr><td>06:10–06:30</td><td>Tắm rửa, thay quần áo.</td></tr><tr><td>06:30–06:55</td><td>Ăn sáng cùng gia đình.</td></tr><tr><td>06:55–07:10</td><td>Đọc tin tức, nắm tình hình thời sự.</td></tr><tr><td>07:10–07:30</td><td>Di chuyển đến cơ quan.</td></tr></table></details>
+<details class="day" open><summary><span>07:30 – 11:30 · Công tác chuyên môn</span><span class="tag">Tập trung cao</span></summary><table>
+<tr><td>07:30–07:45</td><td>Kiểm tra lịch công tác, văn bản đến, xác định nhiệm vụ trong ngày.</td></tr><tr><td>07:45–09:15</td><td>Nghiên cứu hồ sơ; xây dựng kế hoạch, đề cương kiểm tra, giám sát.</td></tr><tr><td>09:15–09:30</td><td>Nghỉ giải lao.</td></tr><tr><td>09:30–10:45</td><td>Giải quyết công việc chuyên môn; trao đổi với tổ chức đảng, chi bộ.</td></tr><tr><td>10:45–11:30</td><td>Soạn thảo, rà soát văn bản và xử lý công việc phát sinh.</td></tr></table></details>
+<details class="day" open><summary><span>12:00 – 13:30 · Nghỉ trưa</span><span class="tag">Phục hồi</span></summary><table>
+<tr><td>12:00–12:30</td><td>Nghỉ ngơi, trò chuyện.</td></tr><tr><td>12:30–13:00</td><td>Ngủ trưa.</td></tr><tr><td>13:00–13:15</td><td>Thức dậy, vệ sinh, chuẩn bị làm việc.</td></tr></table></details>
+<details class="day" open><summary><span>13:30 – 17:00 · Giải quyết nhiệm vụ</span><span class="tag">Hiệu quả</span></summary><table>
+<tr><td>13:30–14:30</td><td>Họp, làm việc theo chương trình hoặc xử lý nhiệm vụ được giao.</td></tr><tr><td>14:30–15:30</td><td>Hoàn thiện báo cáo, thông báo, kết luận và hồ sơ nghiệp vụ.</td></tr><tr><td>15:30–15:45</td><td>Nghỉ giải lao.</td></tr><tr><td>15:45–16:30</td><td>Theo dõi tiến độ kiểm tra, giám sát; đôn đốc thực hiện kết luận.</td></tr><tr><td>16:30–17:00</td><td>Tổng hợp công việc, ghi việc còn tồn, chuẩn bị ngày hôm sau.</td></tr></table></details>
+<details class="day" open><summary><span>17:00 – 19:30 · Gia đình và vận động</span><span class="tag">Cân bằng</span></summary><table>
+<tr><td>17:00–17:30</td><td>Trở về nhà, nghỉ ngơi.</td></tr><tr><td>17:30–18:00</td><td>Đi bộ hoặc vận động nhẹ.</td></tr><tr><td>18:00–19:00</td><td>Ăn tối cùng gia đình.</td></tr><tr><td>19:00–19:30</td><td>Trò chuyện, chia sẻ với người thân.</td></tr></table></details>
+<details class="day" open><summary><span>19:30 – 22:00 · Phát triển bản thân</span><span class="tag">Tri thức · VTC</span></summary><table>
+<tr><td>19:30–20:15</td><td>Viết bài, biên tập, quản trị website VTC.</td></tr><tr><td>20:15–20:45</td><td>Nghiên cứu văn bản Đảng, nghiệp vụ kiểm tra, giám sát.</td></tr><tr><td>20:45–21:00</td><td>Đọc sách, học kiến thức mới.</td></tr><tr><td>21:00–21:30</td><td>Thư giãn, trò chuyện cùng gia đình.</td></tr><tr><td>21:30–22:00</td><td>Vệ sinh cá nhân, chuẩn bị đi ngủ.</td></tr></table></details>
+<details class="day" open><summary><span>22:00 – 05:30 · Ngủ và phục hồi</span><span class="tag">7 giờ 30 phút</span></summary><table><tr><td>22:00–05:30</td><td>Ngủ; duy trì giờ ngủ ổn định, hạn chế thiết bị điện tử trước khi ngủ.</td></tr></table></details>
+</section>
+<section class="panel"><h2>📅 Trọng tâm công việc trong tuần</h2><div class="week">
+<div><b>Thứ Hai</b>Xây dựng kế hoạch tuần, rà soát nhiệm vụ, phân công công việc.</div>
+<div><b>Thứ Ba</b>Nghiên cứu quy định, hướng dẫn nghiệp vụ; hồ sơ kiểm tra.</div>
+<div><b>Thứ Tư</b>Nắm tình hình cơ sở, làm việc với chi bộ, tổ chức đảng.</div>
+<div><b>Thứ Năm</b>Kiểm tra, giám sát; hoàn thiện hồ sơ, báo cáo.</div>
+<div><b>Thứ Sáu</b>Đánh giá kết quả, rà soát tồn tại, chuẩn bị tuần tiếp theo.</div>
+<div><b>Thứ Bảy</b>Viết bài, phát triển website VTC, nghiên cứu chuyên đề; ưu tiên bài tuyên truyền định kỳ.</div>
+<div><b>Chủ Nhật</b>Gia đình, thể thao, nghỉ ngơi, đọc sách và chuẩn bị tuần mới.</div>
+</div><p class="note">Lịch trọng tâm không thay thế chương trình công tác chính thức. Khi có lịch họp, kiểm tra, giám sát hoặc nhiệm vụ đột xuất, điều chỉnh các khung tương ứng.</p></section>
+<section class="panel"><h2>🎯 Bốn mục tiêu dài hạn</h2>
+<table><tr><td>Nghiệp vụ UBKT</td><td>30 phút/ngày: nghiên cứu quy định, hướng dẫn, tình huống và kỹ năng xử lý hồ sơ.</td></tr><tr><td>Website VTC</td><td>30–45 phút/ngày bình quân: viết, biên tập, quản trị; không bắt buộc hoàn thành bài mỗi tối.</td></tr><tr><td>Tri thức</td><td>15 phút/ngày: đọc sách, cập nhật chính trị, kinh tế, văn hóa, khoa học.</td></tr><tr><td>Sức khỏe</td><td>30–45 phút vận động/ngày, ăn uống điều độ và ngủ đủ.</td></tr></table></section>
+<div class="quote">Mỗi ngày tốt hơn một chút.<br><span style="font-size:14px;font-weight:400">Không cần làm tất cả mọi việc trong một ngày, nhưng cần làm tốt những việc thực sự quan trọng.</span></div>
+</main>
+<footer>THỜI GIAN BIỂU CÁ NHÂN · Có thể lưu trang này trên máy tính hoặc điện thoại để sử dụng hằng ngày.</footer>
+<script>
+const boxes=[...document.querySelectorAll('#dailyTasks input')];
+function update(){let n=boxes.filter(x=>x.checked).length;document.getElementById('count').textContent=`${n}/${boxes.length} hoàn thành`;document.getElementById('progress').style.width=(n/boxes.length*100)+'%';boxes.forEach(x=>x.closest('.task').classList.toggle('done',x.checked));}
+boxes.forEach(x=>x.addEventListener('change',update));
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);update();});
+update();
+</script>
+</body></html>
