@@ -2134,3 +2134,283 @@ html[data-theme="dark"] .cot-banner .anh-tuyen-truyen {
         margin-bottom: 14px;
     }
 }
+
+/* ===== KHUNG CHÍNH ===== */
+.vtc-portals {
+  --vtc-primary: #0099DA;
+  margin: 25px 0;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e5edf3;
+  border-radius: 15px;
+  box-shadow: 0 5px 22px rgba(30,75,110,.055);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.vtc-portals *,
+.vtc-portals *::before,
+.vtc-portals *::after {
+  box-sizing: border-box;
+}
+
+/* ===== TIÊU ĐỀ ===== */
+.vtc-portals-heading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 23px;
+}
+
+.vtc-portals-label {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: var(--vtc-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vtc-portals-heading h2 {
+  margin: 0 0 6px;
+  color: #173e59;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.vtc-portals-heading p {
+  margin: 0;
+  color: #81909c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vtc-portals-decor {
+  flex: 1;
+  min-width: 30px;
+  height: 2px;
+  background: linear-gradient(
+    90deg, #0099da, #e5f2f8, transparent
+  );
+}
+
+/* ===== LƯỚI CHUYÊN TRANG ===== */
+.vtc-portals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* ===== TỪNG Ô CHUYÊN TRANG ===== */
+.vtc-portal {
+  position: relative;
+  min-width: 0;
+  min-height: 125px;
+  padding: 15px 9px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  text-decoration: none !important;
+  transition: transform .25s ease,
+              box-shadow .25s ease,
+              border-color .25s ease;
+  overflow: hidden;
+}
+
+.portal-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.85);
+}
+
+.portal-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portal-name {
+  color: #243d50;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.portal-desc {
+  color: #788896;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.portal-arrow {
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  color: currentColor;
+  font-size: 15px;
+  opacity: .45;
+  transition: transform .25s ease;
+}
+
+/* ===== HIỆU ỨNG ===== */
+.vtc-portal:hover {
+  transform: translateY(-4px);
+  border-color: currentColor;
+  box-shadow: 0 9px 20px rgba(30,70,100,.11);
+}
+
+.vtc-portal:hover .portal-arrow {
+  transform: translate(2px,-2px);
+  opacity: 1;
+}
+
+.vtc-portal:focus-visible {
+  outline: 3px solid #0099DA;
+  outline-offset: 3px;
+}
+
+/* ===== BẢNG MÀU ===== */
+.p-blue {
+  background: #edf5ff;
+  color: #2675bd;
+}
+.p-green {
+  background: #eaf7f0;
+  color: #25865c;
+}
+.p-orange {
+  background: #fff4e6;
+  color: #bd7b29;
+}
+.p-purple {
+  background: #f2edff;
+  color: #8058bb;
+}
+.p-red {
+  background: #fff0f1;
+  color: #bc5964;
+}
+.p-cyan {
+  background: #eaf7fb;
+  color: #2786a5;
+}
+.p-gold {
+  background: #fbf4e7;
+  color: #a77b31;
+}
+.p-teal {
+  background: #e8f6f3;
+  color: #258b78;
+}
+
+/* ===== CHÂN KHU VỰC ===== */
+.vtc-portals-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f4;
+  color: #82919e;
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+}
+
+.vtc-portals-footer span:first-child {
+  color: #0099DA;
+  font-style: normal;
+}
+
+/* ===== TABLET ===== */
+@media (min-width: 651px) and (max-width: 950px) {
+  .vtc-portals-grid {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+}
+
+/* ===== ĐIỆN THOẠI ===== */
+@media (max-width: 650px) {
+  .vtc-portals {
+    padding: 16px 11px;
+    margin: 18px 0;
+    border-radius: 11px;
+  }
+
+  .vtc-portals-heading {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .vtc-portals-heading h2 {
+    font-size: 17px;
+  }
+
+  .vtc-portals-heading p {
+    font-size: 11px;
+  }
+
+  .vtc-portals-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 9px;
+  }
+
+  .vtc-portal {
+    min-height: 112px;
+    padding: 12px 6px;
+    gap: 6px;
+  }
+
+  .portal-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .portal-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .portal-name {
+    font-size: 12px;
+  }
+
+  .portal-desc {
+    font-size: 10px;
+  }
+
+  .portal-arrow {
+    top: 7px;
+    right: 8px;
+    font-size: 13px;
+  }
+
+  .vtc-portals-footer {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
+
+/* ===== GIẢM CHUYỂN ĐỘNG THEO THIẾT BỊ ===== */
+@media (prefers-reduced-motion: reduce) {
+  .vtc-portal,
+  .portal-arrow {
+    transition: none;
+  }
+}
