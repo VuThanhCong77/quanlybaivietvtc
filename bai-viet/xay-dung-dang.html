@@ -67,7 +67,19 @@
       const formatDate = (value) => { const t = parseDate(value); return t ? new Intl.DateTimeFormat('vi-VN').format(new Date(t)) : 'Chưa cập nhật'; };
       const categoriesOf = (article) => Array.isArray(article.category) ? article.category : (article.category ? [article.category] : []);
       const searchableText = (article) => normalize([article.title, article.desc, article.description, ...(categoriesOf(article)), article.author].join(' '));
-      const matchesKeyword = (article) => searchableText(article).includes(normalize('Xây dựng Đảng'));
+      
+      // Các từ khóa dùng để lọc bài viết
+const KEYWORDS = [
+  'Xây dựng Đảng',
+  'Kiểm tra',
+  'Chi bộ',
+  'Chính trị'
+].map(normalize);
+
+// Chỉ lấy bài viết có ít nhất một từ khóa trong JSON
+const matchesKeyword = (article) =>
+  KEYWORDS.some(keyword => searchableText(article).includes(keyword));
+      
       const imageHTML = (article, className='') => article.image
         ? `<img class="${className}" src="${escapeHTML(article.image)}" alt="${escapeHTML(article.title || 'Ảnh bài viết')}" loading="lazy" onerror="this.style.display='none'">`
         : `<div class="no-image">CHUYÊN TRANG XÂY DỰNG ĐẢNG</div>`;
