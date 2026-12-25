@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b68">
+  <meta name="description" content="Chuyên trang Xây dựng Đảng – chia sẻ kiến thức, nghiệp vụ, kinh nghiệm và những vấn đề thực tiễn trong công tác xây dựng Đảng.">
+  <title>Chuyên trang Xây dựng Đảng | Vũ Thành Công</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#073b68;--blue:#087bb8;--cyan:#18a5d6;--ink:#172b3d;--muted:#657789;--line:#e3ebf1;--paper:#f4f8fb;--white:#fff;--gold:#d8a847;--shadow:0 12px 34px rgba(16,55,84,.09);--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro',Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1220px,calc(100% - 36px));margin:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--navy),var(--cyan),#8dd5e8)}
+    .masthead{background:#fff;border-bottom:1px solid var(--line)}.masthead-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--navy),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-1px;box-shadow:0 7px 16px #073b682b}.brand-name{font-weight:800;color:var(--navy);font-size:17px;line-height:1.25}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}.masthead-note{font-size:12px;color:var(--muted);text-align:right}
+    .nav{background:var(--navy);color:#fff}.nav-inner{min-height:45px;display:flex;align-items:center;gap:25px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}.nav a{font-size:12px;font-weight:700;letter-spacing:.35px;opacity:.88}.nav a:first-child,.nav a:hover{opacity:1;color:#aee9ff}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#062f55 0%,#07578a 58%,#078bb8 100%);color:#fff;padding:20px 0 20px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}.hero:before{width:260px;height:260px;right:-90px;top:-270px}.hero:after{width:330px;height:330px;right:100px;bottom:-260px}.hero-content{position:relative;z-index:1;max-width:790px}.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#b8eaff}.eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.16;letter-spacing:-1.5px;margin:17px 0 15px;font-weight:800}.hero p{font-size:15px;color:#e0f1fb;max-width:720px;margin:0}.hero-bottom{display:flex;align-items:center;gap:13px;margin-top:27px;flex-wrap:wrap}.hero-tag{border:1px solid #ffffff55;border-radius:30px;padding:7px 13px;font-size:11px;color:#eaf8ff}.hero-tag strong{color:#fff}
+    .main{padding:34px 0 64px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.section-kicker{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.section-head h2{font-size:23px;line-height:1.25;color:var(--navy);margin:5px 0 0}.result-count{font-size:12px;color:var(--muted);white-space:nowrap}.toolbar{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 18px #173d5a08;margin-bottom:23px}.searchbox{position:relative;flex:1;min-width:160px}.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;color:#8093a4}.searchbox input{width:100%;height:43px;border:1px solid var(--line);border-radius:10px;padding:0 14px 0 40px;outline:none;color:var(--ink);background:#fbfdff;font-size:13px}.searchbox input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #18a5d61a}.toolbar select{height:43px;border:1px solid var(--line);border-radius:10px;padding:0 32px 0 12px;background:#fbfdff;color:#40566a;font-size:12px;outline:none;max-width:175px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px}.filter{border:1px solid #dce7ef;background:#fff;color:#5b7082;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    .featured{display:grid;grid-template-columns:1.15fr .85fr;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:30px;min-height:300px}.featured-media{min-height:300px;background:#dce8ef;position:relative}.featured-media img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.featured-copy{padding:30px;display:flex;flex-direction:column;justify-content:center}.label{display:inline-flex;align-self:flex-start;background:#eaf6fc;color:#0874a9;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.featured-copy h2{font-size:clamp(21px,2.7vw,30px);line-height:1.32;color:var(--navy);margin:15px 0 10px}.featured-copy p{font-size:13px;color:var(--muted);margin:0 0 18px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.meta{display:flex;gap:13px;align-items:center;flex-wrap:wrap;color:#8292a0;font-size:10px}.read-link{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:12px;font-weight:800;margin-top:19px}.read-link span{transition:transform .2s}.read-link:hover span{transform:translateX(4px)}
+    .article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.article-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;display:flex;flex-direction:column;min-width:0}.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dce9}.card-image{height:178px;background:#e5edf2;overflow:hidden;position:relative}.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.article-card:hover .card-image img{transform:scale(1.04)}.card-image .no-image{height:100%;display:grid;place-items:center;color:#91a8b9;font-size:12px;background:linear-gradient(135deg,#eaf2f7,#d8e7ef)}.card-body{padding:17px 18px 18px;display:flex;flex-direction:column;flex:1}.card-category{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#0c85b8}.card-body h3{font-size:15px;line-height:1.48;color:#153d5d;margin:8px 0 9px}.card-body p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-footer{margin-top:auto;padding-top:12px;border-top:1px solid #edf1f4;display:flex;justify-content:space-between;align-items:center;gap:8px}.card-date{font-size:10px;color:#8a9aa8}.card-read{font-size:10px;color:var(--blue);font-weight:800;white-space:nowrap}
+    .empty,.loading,.error{background:#fff;border:1px dashed #cbd9e3;border-radius:16px;padding:42px 20px;text-align:center;color:var(--muted);grid-column:1/-1}.empty strong,.error strong{display:block;color:var(--navy);font-size:16px;margin-bottom:7px}.loading{border-style:solid}.loader{width:26px;height:26px;border:3px solid #d9e9f2;border-top-color:var(--blue);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.pagination{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:27px}.page-btn{min-width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#526b7e;font-size:11px;font-weight:700;cursor:pointer}.page-btn.active,.page-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}.page-btn:disabled{opacity:.4;cursor:not-allowed}
+    .topics{margin-top:45px;background:#eaf3f8;border:1px solid #dce9f0;border-radius:17px;padding:23px 25px}.topics h3{font-size:14px;color:var(--navy);margin:0 0 13px}.topic-list{display:flex;flex-wrap:wrap;gap:9px}.topic-list span{background:#fff;border:1px solid #dce8ef;border-radius:8px;padding:7px 11px;color:#526b7e;font-size:10px;font-weight:600}
+    footer{background:#062e50;color:#d8e9f4;padding:27px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer-title{font-size:13px;font-weight:800;color:#fff}.footer-copy{font-size:10px;color:#aac2d2;margin-top:4px}.footer-link{font-size:11px;color:#bfeaff;font-weight:700}
+    @media(max-width:900px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr 1fr}.featured-media{min-height:270px}.featured-copy{padding:23px}}
+    @media(max-width:620px){.wrap{width:min(100% - 26px,1220px)}.masthead-inner{min-height:66px}.masthead-note{display:none}.brand-mark{width:42px;height:42px}.hero{padding:43px 0 39px}.hero p{font-size:13px}.main{padding-top:26px}.section-head{align-items:start;flex-direction:column;gap:5px}.toolbar{flex-direction:column;align-items:stretch}.toolbar select{max-width:none;width:100%}.featured{grid-template-columns:1fr}.featured-media{min-height:205px}.featured-copy{padding:21px}.article-grid{grid-template-columns:1fr 1fr;gap:11px}.card-image{height:125px}.card-body{padding:12px}.card-body h3{font-size:12px}.card-body p{font-size:10px;-webkit-line-clamp:2}.card-category{font-size:8px}.card-date,.card-read{font-size:9px}.topics{padding:18px;margin-top:32px}}
+    @media(max-width:390px){.article-grid{grid-template-columns:1fr}.card-image{height:180px}.hero h1{font-size:29px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="masthead"><div class="wrap masthead-inner">
+    <a class="brand" href="https://vuthanhcong77.github.io/quanlybaivietvtc/" aria-label="Về trang chủ Vũ Thành Công">
+      <span class="brand-mark">VTC</span><span><span class="brand-name">VŨ THÀNH CÔNG</span><br><span class="brand-sub">Chia sẻ tri thức về Xây dựng Đảng</span></span>
+    </a>
+  </div></header>
+  <nav class="nav" aria-label="Điều hướng chuyên trang"><div class="wrap nav-inner">
+    <a href="https://vuthanhcong77.github.io/quanlybaivietvtc/">TRANG CHỦ</a><a href="#bai-viet">BÀI VIẾT</a><a href="#chu-de">CHỦ ĐỀ NGHIỆP VỤ</a><a href="#gioi-thieu">GIỚI THIỆU</a>
+  </div></nav>
+  
+  <main class="main wrap" id="bai-viet">
+    <div class="section-head"><div><h2>Bài viết về Xây dựng Đảng</h2></div><div class="result-count" id="resultCount" aria-live="polite">Đang kết nối dữ liệu…</div></div>
+    <div class="toolbar">
+      <label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Tìm kiếm bài viết, nội dung…" aria-label="Tìm kiếm bài viết"></label>
+      <select id="sortSelect" aria-label="Sắp xếp bài viết"><option value="newest">Mới nhất trước</option><option value="oldest">Cũ nhất trước</option><option value="title">Theo tiêu đề A–Z</option></select>
+    </div>
+    <div class="filters" id="filters" aria-label="Lọc theo nhóm nội dung"><button class="filter active" data-filter="all">Tất cả bài viết</button><button class="filter" data-filter="Kiểm tra">Kiểm tra, giám sát</button><button class="filter" data-filter="Chi bộ">Tổ chức cơ sở đảng</button><button class="filter" data-filter="Chính trị">Chính trị, tư tưởng</button><button class="filter" data-filter="Nghiệp vụ">Nghiệp vụ, hướng dẫn</button></div>
+    <div id="featuredSlot"></div>
+    <div class="section-head" style="margin-top:5px"><div><div class="section-kicker">Cập nhật từ dữ liệu gốc</div><h2>Tất cả nội dung</h2></div></div>
+    <div class="article-grid" id="articleGrid"><div class="loading"><div class="loader"></div>Đang tải bài viết từ thư viện VTC…</div></div>
+    <div class="pagination" id="pagination" aria-label="Phân trang"></div>
+  </main>
+  <footer id="gioi-thieu"><div class="wrap footer-inner"><div><div class="footer-title">CHUYÊN TRANG XÂY DỰNG ĐẢNG</div><div class="footer-copy">Một không gian chia sẻ tri thức, kinh nghiệm và giá trị thực tiễn.</div></div><a class="footer-link" href="https://vuthanhcong77.github.io/quanlybaivietvtc/">Vũ Thành Công ↗</a></div></footer>
+  <script>
+    (() => {
+      'use strict';
+      const DATA_URL = 'https://vuthanhcong77.github.io/quanlybaivietvtc/du-lieu/bai-viet.json';
+      const PAGE_SIZE = 9;
+      const $ = (selector) => document.querySelector(selector);
+      const grid = $('#articleGrid'), featuredSlot = $('#featuredSlot');
+      let allArticles = [], activeFilter = 'all', currentPage = 1;
+
+      const normalize = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLocaleLowerCase('vi');
+      const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const parseDate = (value) => { const m = String(value ?? '').match(/^(\d{2})-(\d{2})-(\d{4})$/); return m ? new Date(+m[3], +m[2]-1, +m[1]).getTime() : 0; };
+      const formatDate = (value) => { const t = parseDate(value); return t ? new Intl.DateTimeFormat('vi-VN').format(new Date(t)) : 'Chưa cập nhật'; };
+      const categoriesOf = (article) => Array.isArray(article.category) ? article.category : (article.category ? [article.category] : []);
+      const searchableText = (article) => normalize([article.title, article.desc, article.description, ...(categoriesOf(article)), article.author].join(' '));
+      const matchesKeyword = (article) => searchableText(article).includes(normalize('Xây dựng Đảng'));
+      const imageHTML = (article, className='') => article.image
+        ? `<img class="${className}" src="${escapeHTML(article.image)}" alt="${escapeHTML(article.title || 'Ảnh bài viết')}" loading="lazy" onerror="this.style.display='none'">`
+        : `<div class="no-image">CHUYÊN TRANG XÂY DỰNG ĐẢNG</div>`;
+      const excerpt = (article) => article.desc || article.description || 'Nội dung bài viết đang được cập nhật.';
+      const articleURL = (article) => article.url || '#';
+      const categoryLabel = (article) => categoriesOf(article).filter(c => normalize(c).includes('xay dung dang')).length ? 'Xây dựng Đảng' : (categoriesOf(article)[0] || 'Chuyên đề');
+
+      function renderFeatured(items) {
+        if (!items.length) { featuredSlot.innerHTML = ''; return; }
+        const item = items[0];
+        featuredSlot.innerHTML = `<article class="featured"><div class="featured-media">${imageHTML(item)}</div><div class="featured-copy"><span class="label">Bài viết nổi bật</span><h2>${escapeHTML(item.title || 'Bài viết')}</h2><p>${escapeHTML(excerpt(item))}</p><div class="meta"><span>${escapeHTML(formatDate(item.date))}</span><span>${escapeHTML(item.author || 'Vũ Thành Công')}</span></div><a class="read-link" href="${escapeHTML(articleURL(item))}">Đọc bài viết <span>→</span></a></div></article>`;
+      }
+      function renderPagination(totalPages) {
+        const holder = $('#pagination'); holder.innerHTML = '';
+        if (totalPages <= 1) return;
+        const add = (label, page, disabled=false, active=false) => {
+          const btn = document.createElement('button'); btn.className = `page-btn${active?' active':''}`; btn.textContent = label; btn.disabled = disabled;
+          btn.setAttribute('aria-label', typeof label === 'number' ? `Trang ${label}` : label);
+          btn.addEventListener('click', () => { currentPage = page; render(); document.querySelector('#bai-viet').scrollIntoView({behavior:'smooth'}); }); holder.appendChild(btn);
+        };
+        add('‹', currentPage-1, currentPage===1);
+        for(let p=1;p<=totalPages;p++) add(String(p),p,false,p===currentPage);
+        add('›', currentPage+1,currentPage===totalPages);
+      }
+      function render() {
+        const query = normalize($('#searchInput').value.trim());
+        let items = allArticles.filter(matchesKeyword);
+        if(activeFilter !== 'all') {
+          if(activeFilter === 'Nghiệp vụ') items = items.filter(a => /huong dan|nghiep vu|quy dinh|quyet dinh|quy trinh|cam nang/.test(searchableText(a)));
+          else items = items.filter(a => categoriesOf(a).some(c => normalize(c).includes(normalize(activeFilter))));
+        }
+        if(query) items = items.filter(a => searchableText(a).includes(query));
+        const sort = $('#sortSelect').value;
+        items.sort((a,b) => sort==='oldest' ? parseDate(a.date)-parseDate(b.date) : sort==='title' ? String(a.title||'').localeCompare(String(b.title||''),'vi') : parseDate(b.date)-parseDate(a.date));
+        $('#resultCount').textContent = `${items.length} bài viết phù hợp`;
+        const featuredItems = currentPage===1 && !query && activeFilter==='all' ? items : [];
+        renderFeatured(featuredItems);
+        const list = featuredItems.length ? items.slice(1) : items;
+        const totalPages = Math.max(1, Math.ceil(list.length/PAGE_SIZE));
+        if(currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage-1)*PAGE_SIZE;
+        const pageItems = list.slice(start,start+PAGE_SIZE);
+        if(!pageItems.length) {
+          grid.innerHTML = `<div class="empty"><strong>Chưa tìm thấy bài viết phù hợp</strong>Thử thay đổi từ khóa hoặc chọn một nhóm nội dung khác.</div>`;
+        } else {
+          grid.innerHTML = pageItems.map(a => `<article class="article-card"><a class="card-image" href="${escapeHTML(articleURL(a))}" aria-label="Đọc ${escapeHTML(a.title||'bài viết')}">${imageHTML(a)}</a><div class="card-body"><div class="card-category">${escapeHTML(categoryLabel(a))}</div><h3><a href="${escapeHTML(articleURL(a))}">${escapeHTML(a.title || 'Bài viết chưa có tiêu đề')}</a></h3><p>${escapeHTML(excerpt(a))}</p><div class="card-footer"><span class="card-date">${escapeHTML(formatDate(a.date))}</span><a class="card-read" href="${escapeHTML(articleURL(a))}">ĐỌC TIẾP →</a></div></div></article>`).join('');
+        }
+        renderPagination(totalPages);
+      }
+      async function init() {
+        try {
+          const response = await fetch(DATA_URL, {cache:'no-store'});
+          if(!response.ok) throw new Error(`Máy chủ trả về mã ${response.status}`);
+          const data = await response.json();
+          if(!Array.isArray(data)) throw new Error('Dữ liệu JSON không đúng định dạng danh sách bài viết.');
+          allArticles = data.filter(matchesKeyword);
+          if(!allArticles.length) {
+            grid.innerHTML = `<div class="empty"><strong>Chưa có bài viết thuộc chuyên trang</strong>Chưa tìm thấy bài viết có cụm từ “Xây dựng Đảng” trong tiêu đề, mô tả hoặc danh mục.</div>`;
+            $('#resultCount').textContent = '0 bài viết'; return;
+          }
+          render();
+        } catch(error) {
+          grid.innerHTML = `<div class="error"><strong>Không thể tải dữ liệu bài viết</strong>${escapeHTML(error.message)}<br><br>Vui lòng kiểm tra kết nối hoặc quyền truy cập tệp JSON.</div>`;
+          $('#resultCount').textContent = 'Lỗi kết nối dữ liệu';
+        }
+      }
+      $('#searchInput').addEventListener('input', () => { currentPage=1; render(); });
+      $('#sortSelect').addEventListener('change', () => { currentPage=1; render(); });
+      $('#filters').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-filter]'); if(!button) return;
+        activeFilter = button.dataset.filter; currentPage=1;
+        $('#filters').querySelectorAll('.filter').forEach(el => el.classList.toggle('active',el===button)); render();
+      });
+      init();
+    })();
+  </script>
+</body>
+</html>
