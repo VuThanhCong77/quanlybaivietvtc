@@ -12,11 +12,38 @@
             font-size: 14pt;
             line-height: 1.5;
             margin: 0 auto 40px auto;
-            max-width: 900px;
+            max-width: 1200px;
             color: #000;
             background-color: #fff;
             padding: 0 20px;
         }
+
+        .mic-btn {
+    padding: 10px 14px;
+    font-size: 13pt;
+    font-family: Arial, sans-serif;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #198754;
+    color: #fff;
+}
+.mic-btn:hover:not(:disabled) {
+    background-color: #146c43;
+}
+.mic-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+.mic-btn.listening {
+    background-color: #dc3545;
+    animation: mic-pulse 1.2s infinite;
+}
+@keyframes mic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.5); }
+    50% { box-shadow: 0 0 0 7px rgba(220, 53, 69, 0); }
+}
 
  /* --- STYLES CHO THANH TÌM KIẾM --- */
     .search-container {
@@ -187,8 +214,9 @@
     </a>
     </button>
 
-        <input type="text" id="searchInput" class="search-input" placeholder="Nhập từ khóa..." onkeyup="handleKeyUp(event)">
-        <button class="search-btn" onclick="performSearch()">Tìm kiếm</button>
+        <input type="text" id="searchInput" class="search-input" placeholder="Nhập hoặc nói từ khóa..." onkeyup="handleKeyUp(event)">
+        <button type="button" class="mic-btn" id="micBtn" onclick="toggleVoiceSearch()" title="Tìm kiếm bằng giọng nói">🎤</button>
+        <button type="button" class="search-btn" onclick="performSearch()">Tìm</button>
         <button class="clear-btn" id="prevBtn" onclick="navigateHighlight(-1)" disabled> << </button>
         <button class="clear-btn" id="nextBtn" onclick="navigateHighlight(1)" disabled> >> </button>
         <button class="clear-btn" onclick="clearSearch()"> X </button>
@@ -1443,6 +1471,75 @@
         function escapeRegExp(string) {
             return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let isListening = false;
+
+(function initVoiceSearch() {
+    const micBtn = document.getElementById('micBtn');
+    if (!micBtn) return;
+
+    if (!SpeechRecognition) {
+        micBtn.disabled = true;
+        micBtn.title = 'Trình duyệt không hỗ trợ tìm kiếm giọng nói';
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = 'vi-VN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('listening');
+        micBtn.title = 'Đang nghe... bấm để dừng';
+        document.getElementById('searchCount').textContent = 'Đang nghe...';
+    };
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript
+            .trim()
+            .replace(/[.。]+$/u, '');
+        const input = document.getElementById('searchInput');
+        input.value = transcript;
+        performSearch();
+    };
+
+    recognition.onerror = (event) => {
+        const messages = {
+            'not-allowed': 'Bạn chưa cấp quyền micro cho trang web.',
+            'no-speech': 'Không nghe thấy giọng nói, hãy thử lại.',
+            'audio-capture': 'Không tìm thấy micro trên thiết bị.'
+        };
+        document.getElementById('searchCount').textContent = messages[event.error] || 'Lỗi nhận diện giọng nói';
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove('listening');
+        micBtn.title = 'Tìm kiếm bằng giọng nói';
+        const input = document.getElementById('searchInput');
+        if (document.getElementById('searchCount').textContent === 'Đang nghe...') {
+            updateSearchCount(highlights.length ? currentIndex + 1 : 0, highlights.length);
+            if (!input.value.trim()) {
+                document.getElementById('searchCount').textContent = '';
+            }
+        }
+    };
+})();
+
+function toggleVoiceSearch() {
+    if (!recognition) return;
+    if (isListening) {
+        recognition.stop();
+    } else {
+        try {
+            recognition.start();
+        } catch (_) {}
+    }
+}
     </script>
 
 </body>
