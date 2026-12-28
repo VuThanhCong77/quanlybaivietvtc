@@ -7,6 +7,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/css/dieu-huong.css">
   <style>
+  @keyframes mic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+  }
+  .mic-listening {
+    color: #dc2626 !important;
+    background-color: #fee2e2;
+    border-radius: 9999px;
+    animation: mic-pulse 1.2s infinite;
+  }
+
     mark.highlight {
       background-color: #fef08a;
       color: #000;
@@ -41,18 +52,27 @@
 
       <!-- Search Control Bar -->
       <div class="flex items-center gap-2 flex-1 max-w-xl">
-        <div class="relative w-full">
-          <input type="text" id="searchInput" placeholder="Nhập từ khóa tìm kiếm trong văn bản..." 
-            class="w-full pl-9 pr-8 py-1.5 text-sm bg-slate-100 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <button id="clearBtn" title="Xóa tìm kiếm" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 focus:outline-none">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
+<div class="relative w-full">
+  <input type="text" id="searchInput" placeholder="Nhập hoặc nói từ khóa tìm kiếm..."
+    class="w-full pl-9 pr-14 py-1.5 text-sm bg-slate-100 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition" />
+  <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+  </svg>
+  <button type="button" id="clearBtn" title="Xóa tìm kiếm" class="hidden absolute right-9 top-2 text-slate-400 hover:text-slate-600 focus:outline-none">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+  <button type="button" id="micBtn" title="Tìm kiếm bằng giọng nói" aria-label="Tìm kiếm bằng giọng nói"
+    class="absolute right-2 top-1.5 p-1 text-slate-500 hover:text-red-700 focus:outline-none transition">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+    </svg>
+  </button>
+</div>
 
         <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 shrink-0">
           <button id="prevBtn" disabled title="Kết quả trước đó" class="p-1 text-slate-600 hover:text-slate-900 disabled:opacity-30 disabled:hover:text-slate-600">
@@ -736,6 +756,66 @@
     document.addEventListener('DOMContentLoaded', () => {
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearBtn');
+
+      const micBtn = document.getElementById('micBtn');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+  micBtn.disabled = true;
+  micBtn.classList.add('opacity-40', 'cursor-not-allowed');
+  micBtn.title = 'Trình duyệt không hỗ trợ tìm kiếm giọng nói';
+} else {
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'vi-VN';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  let isListening = false;
+
+  micBtn.addEventListener('click', () => {
+    if (isListening) {
+      recognition.stop();
+    } else {
+      try {
+        recognition.start();
+      } catch (_) {}
+    }
+  });
+
+  recognition.onstart = () => {
+    isListening = true;
+    micBtn.classList.add('mic-listening');
+    micBtn.title = 'Đang nghe... bấm để dừng';
+    searchInput.placeholder = 'Đang nghe tiếng Việt...';
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript
+      .trim()
+      .replace(/[.。]+$/u, ''); // Bỏ dấu chấm câu cuối nếu trình duyệt tự thêm
+    searchInput.value = transcript;
+    searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  recognition.onerror = (event) => {
+    const messages = {
+      'not-allowed': 'Bạn chưa cấp quyền micro cho trang web.',
+      'no-speech': 'Không nghe thấy giọng nói, vui lòng thử lại.',
+      'audio-capture': 'Không tìm thấy micro trên thiết bị.'
+    };
+    if (messages[event.error]) {
+      alert(messages[event.error]);
+    }
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    micBtn.classList.remove('mic-listening');
+    micBtn.title = 'Tìm kiếm bằng giọng nói';
+    searchInput.placeholder = 'Nhập hoặc nói từ khóa tìm kiếm...';
+  };
+}
+
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
       const matchCounter = document.getElementById('matchCounter');
@@ -876,4 +956,3 @@
   </script>
 </body>
 </html>
-```eof
