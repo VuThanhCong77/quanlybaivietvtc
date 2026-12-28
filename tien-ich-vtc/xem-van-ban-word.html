@@ -258,36 +258,49 @@ onclick="history.back()">
     micBtn.title = 'Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge phiên bản mới.';
   }
 
-  micBtn.addEventListener('click', () => {
-    if (!originalHtml) return;
+  
+micBtn.addEventListener('click', () => {
+    if (!originalHtml) {
+        searchStatus.textContent = 'Vui lòng mở tệp Word trước';
+        return;
+    }
+
     if (!recognition) {
-      searchStatus.textContent = 'Trình duyệt không hỗ trợ nhận diện giọng nói.';
-      return;
+        searchStatus.textContent =
+            'Trình duyệt không hỗ trợ nhận diện giọng nói';
+        return;
     }
+
     if (!window.isSecureContext) {
-      searchStatus.textContent = 'Micro cần trang HTTPS hoặc localhost. Hãy mở bằng địa chỉ GitHub Pages HTTPS.';
-      return;
+        searchStatus.textContent =
+            'Trang cần được mở bằng HTTPS';
+        return;
     }
+
     if (isListening) {
-      stopListening();
-      searchStatus.textContent = 'Đã dừng nghe.';
-      return;
+        stopListening();
+        return;
     }
+
     try {
-      searchStatus.textContent = 'Đang khởi động micro…';
-      // Khởi động trực tiếp từ thao tác bấm để trình duyệt xử lý yêu cầu quyền.
-      recognition.start();
+        searchStatus.textContent = 'Đang khởi động micro...';
+        recognition.start();
     } catch (err) {
-      console.error('SpeechRecognition start error:', err);
-      const messages = {
-        'NotAllowedError': 'Quyền micro hoặc quyền nhận diện giọng nói đang bị chặn. Hãy kiểm tra quyền trang web.',
-        'InvalidStateError': 'Micro đang khởi động hoặc đang hoạt động. Vui lòng thử lại sau giây lát.',
-        'NotSupportedError': 'Trình duyệt không hỗ trợ chức năng nhận diện giọng nói này.'
-      };
-      searchStatus.textContent = messages[err.name] || `Không khởi động được micro: ${err.message || err.name}`;
-      setListeningUI(false);
+        console.error('Micro error:', err);
+
+        if (err.name === 'InvalidStateError') {
+            searchStatus.textContent =
+                'Micro đang khởi động, vui lòng thử lại';
+        } else if (err.name === 'NotAllowedError') {
+            searchStatus.textContent =
+                'Chrome chưa được cấp quyền sử dụng micro';
+        } else {
+            searchStatus.textContent =
+                'Không thể khởi động micro: ' + err.name;
+        }
     }
-  });
+});
+
 
   function escapeRegExp(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
