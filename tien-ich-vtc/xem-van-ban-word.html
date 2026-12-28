@@ -121,6 +121,26 @@ html[data-theme="dark"] button.mic-btn.listening {
     color: #ffffff !important;
     border-color: #ef4444 !important;
 }
+
+/* TRUNG TAM KIEM TRA MICRO VTC */
+.mic-diagnostic{max-width:1100px;margin:18px auto 0;padding:0 14px}
+.mic-diagnostic-card{background:#f3f8fc;border:1px solid #cfe0ec;border-radius:10px;padding:14px 16px;color:#243447}
+.mic-diagnostic-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mic-diagnostic-title{font-weight:700;font-size:15px}
+.mic-diagnostic-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mic-diagnostic-result{font-size:13px;line-height:1.6;margin-top:9px;color:#526579;white-space:pre-line}
+.mic-diagnostic-result.success{color:#147a42}
+.mic-diagnostic-result.error{color:#b42318}
+.mic-diagnostic-result.warning{color:#9a6700}
+.mic-diagnostic-meter{height:7px;background:#dce7ef;border-radius:99px;overflow:hidden;margin-top:9px;display:none}
+.mic-diagnostic-meter span{display:block;height:100%;width:0%;background:#159957;transition:width .12s linear}
+html[data-theme="dark"] .mic-diagnostic-card{background:#1e293b;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .mic-diagnostic-result{color:#cbd5e1}
+html[data-theme="dark"] .mic-diagnostic-result.success{color:#86efac}
+html[data-theme="dark"] .mic-diagnostic-result.error{color:#fca5a5}
+html[data-theme="dark"] .mic-diagnostic-result.warning{color:#fcd34d}
+@media(max-width:620px){.mic-diagnostic{margin-top:12px}.mic-diagnostic-card{padding:12px}}
+
 </style>
 
    <link rel="stylesheet" href="https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/css/menu.css">
@@ -147,6 +167,20 @@ html[data-theme="dark"] button.mic-btn.listening {
   <button id="zoomIn" class="secondary" disabled title="Phóng to">A+</button>
   <button id="resetZoom" class="secondary" disabled>🔄</button>
 </div>
+
+
+<section class="mic-diagnostic" aria-label="Trung tâm kiểm tra micro VTC">
+  <div class="mic-diagnostic-card">
+    <div class="mic-diagnostic-head">
+      <div class="mic-diagnostic-title">🎙️ Trung tâm kiểm tra micro VTC</div>
+      <div class="mic-diagnostic-actions">
+        <button id="micCheckBtn" type="button" class="secondary">Kiểm tra micro</button>
+      </div>
+    </div>
+    <div id="micDiagnostic" class="mic-diagnostic-result" role="status" aria-live="polite">Nhấn “Kiểm tra micro” để kiểm tra quyền truy cập, thiết bị đầu vào và khả năng thu âm của máy tính.</div>
+    <div id="micMeter" class="mic-diagnostic-meter" aria-hidden="true"><span id="micMeterBar"></span></div>
+  </div>
+</section>
 
 <main>
   <div id="status">Chọn một tệp .docx từ máy tính để bắt đầu.</div>
@@ -185,8 +219,13 @@ onclick="history.back()">
   const resetZoom = document.getElementById('resetZoom');
 
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micCheckBtn = document.getElementById('micCheckBtn');
+  const micDiagnostic = document.getElementById('micDiagnostic');
+  const micMeter = document.getElementById('micMeter');
+  const micMeterBar = document.getElementById('micMeterBar');
   let recognition = null;
   let isListening = false;
+  let diagnosticBusy = false;
 
   let originalHtml = '';
   let zoom = 100;
@@ -194,9 +233,7 @@ onclick="history.back()">
   let activeHit = -1;
 
   function setControls(enabled) {
-    searchInput.disabled = !enabled;
-    micBtn.disabled = !enabled || !recognition;
-    [prevHit, nextHit, zoomOut, zoomIn, resetZoom].forEach(el => el.disabled = !enabled);
+    [searchInput, micBtn, prevHit, nextHit, zoomOut, zoomIn, resetZoom].forEach(el => el.disabled = !enabled);
     if (!enabled) stopListening();
   }
 
@@ -205,7 +242,7 @@ onclick="history.back()">
     micBtn.classList.toggle('listening', active);
     micBtn.setAttribute('aria-pressed', String(active));
     micBtn.title = active ? 'Đang nghe... nhấn để dừng' : 'Tìm kiếm bằng giọng nói';
-    if (active) searchStatus.textContent = 'Đang nghe…';
+    if (active) searchStatus.textContent = 'Đang nghe… hãy nói tiếng Việt';
   }
 
   function stopListening() {
@@ -215,16 +252,120 @@ onclick="history.back()">
     setListeningUI(false);
   }
 
+  function showMicDiagnostic(message, type) {
+    micDiagnostic.textContent = message;
+    micDiagnostic.className = 'mic-diagnostic-result' + (type ? ' ' + type : '');
+  }
+
+  function explainMicError(err) {
+    const name = err && err.name ? err.name : '';
+    const messages = {
+      NotAllowedError: 'Quyền micro đang bị từ chối. Hãy cho phép microphone trong cài đặt quyền của Chrome và Windows.',
+      PermissionDeniedError: 'Quyền micro đang bị từ chối. Hãy kiểm tra quyền của Chrome và Windows.',
+      NotFoundError: 'Không tìm thấy micro đầu vào. Hãy kiểm tra thiết bị âm thanh của laptop trong Windows.',
+      DevicesNotFoundError: 'Không tìm thấy thiết bị micro. Hãy kiểm tra trình điều khiển âm thanh.',
+      NotReadableError: 'Windows không thể mở micro. Có thể thiết bị đang bị ứng dụng khác chiếm dụng hoặc trình điều khiển gặp lỗi. Hãy đóng ứng dụng gọi họp/ghi âm rồi thử lại.',
+      TrackStartError: 'Không thể khởi động micro. Hãy kiểm tra thiết bị đầu vào và ứng dụng đang sử dụng micro.',
+      OverconstrainedError: 'Thiết lập micro không tương thích. Hãy chọn thiết bị micro mặc định trong Chrome.',
+      SecurityError: 'Trình duyệt không cho phép truy cập micro trong ngữ cảnh hiện tại. Hãy mở trang bằng HTTPS.',
+      AbortError: 'Việc mở micro đã bị gián đoạn. Hãy thử lại.'
+    };
+    return messages[name] || ('Không thể truy cập micro' + (name ? ' (' + name + ')' : '') + '. Hãy kiểm tra quyền micro và thiết bị âm thanh.');
+  }
+
+  async function checkMicrophone() {
+    if (diagnosticBusy) return;
+    diagnosticBusy = true;
+    micCheckBtn.disabled = true;
+    micMeter.style.display = 'none';
+    micMeterBar.style.width = '0%';
+
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showMicDiagnostic('Không thể kiểm tra micro: trang cần chạy trong HTTPS hoặc localhost và trình duyệt phải hỗ trợ truy cập thiết bị media.', 'error');
+      micCheckBtn.disabled = false;
+      diagnosticBusy = false;
+      return;
+    }
+
+    if (!SpeechRecognition) {
+      showMicDiagnostic('Thiết bị có thể thu âm, nhưng trình duyệt hiện tại không hỗ trợ Web Speech API. Hãy thử phiên bản Chrome hoặc Edge mới nhất.', 'warning');
+    } else {
+      showMicDiagnostic('Đang kiểm tra quyền và thiết bị micro. Nếu Chrome hỏi quyền, hãy chọn “Cho phép”…');
+    }
+
+    let stream = null;
+    let audioContext = null;
+    try {
+      // Gọi getUserMedia trực tiếp từ thao tác bấm nút để trình duyệt hiện hộp thoại xin quyền.
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      let deviceLabel = 'Micro mặc định';
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const audioInput = devices.find(d => d.kind === 'audioinput' && d.label);
+        if (audioInput) deviceLabel = audioInput.label;
+      } catch (_) {}
+
+      let levelDetected = false;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        try {
+          audioContext = new AudioContextClass();
+          const source = audioContext.createMediaStreamSource(stream);
+          const analyser = audioContext.createAnalyser();
+          analyser.fftSize = 512;
+          source.connect(analyser);
+          const data = new Uint8Array(analyser.fftSize);
+          micMeter.style.display = 'block';
+          const started = Date.now();
+          while (Date.now() - started < 1400) {
+            analyser.getByteTimeDomainData(data);
+            let sum = 0;
+            for (let i = 0; i < data.length; i++) {
+              const value = (data[i] - 128) / 128;
+              sum += value * value;
+            }
+            const rms = Math.sqrt(sum / data.length);
+            const percent = Math.min(100, Math.round(rms * 350));
+            micMeterBar.style.width = percent + '%';
+            if (rms > 0.012) levelDetected = true;
+            await new Promise(resolve => setTimeout(resolve, 70));
+          }
+          source.disconnect();
+          analyser.disconnect();
+        } catch (audioErr) {
+          console.warn('Không phân tích được mức âm thanh:', audioErr);
+        }
+      }
+
+      const speechMessage = SpeechRecognition
+        ? 'Nhận diện giọng nói: trình duyệt có hỗ trợ Web Speech API.'
+        : 'Nhận diện giọng nói: trình duyệt chưa hỗ trợ Web Speech API.';
+      const soundMessage = levelDetected
+        ? 'Đã phát hiện tín hiệu âm thanh khi nói thử.'
+        : 'Đã mở được micro nhưng chưa phát hiện tín hiệu nói rõ. Hãy kiểm tra âm lượng đầu vào và nói gần micro.';
+      showMicDiagnostic('✓ Quyền truy cập micro: ĐÃ CẤP.\n✓ Thiết bị: ' + deviceLabel + '.\n' + soundMessage + '\n' + speechMessage + '\nBạn có thể đóng hộp kiểm tra và bấm biểu tượng micro cạnh ô tìm kiếm để tìm bằng giọng nói.', levelDetected ? 'success' : 'warning');
+    } catch (err) {
+      console.error('Microphone diagnostic error:', err);
+      showMicDiagnostic('✕ Kiểm tra micro chưa thành công.\n' + explainMicError(err) + '\nMã lỗi: ' + (err && err.name ? err.name : 'Không xác định'), 'error');
+    } finally {
+      if (audioContext) {
+        try { await audioContext.close(); } catch (_) {}
+      }
+      if (stream) stream.getTracks().forEach(track => track.stop());
+      micCheckBtn.disabled = false;
+      diagnosticBusy = false;
+    }
+  }
+
   if (SpeechRecognition) {
     recognition = new SpeechRecognition();
     recognition.lang = 'vi-VN';
-    recognition.continuous = false;
     recognition.interimResults = true;
+    recognition.continuous = false;
     recognition.maxAlternatives = 1;
 
     recognition.onstart = () => {
       setListeningUI(true);
-      searchStatus.textContent = 'Đang nghe… Hãy nói từ khóa cần tìm.';
     };
 
     recognition.onresult = (event) => {
@@ -237,70 +378,58 @@ onclick="history.back()">
         searchInput.value = cleaned;
         runSearch();
       }
+      if (event.results[event.results.length - 1].isFinal) stopListening();
     };
 
     recognition.onerror = (event) => {
       const map = {
-        'not-allowed': 'Trình duyệt chưa được cấp quyền micro. Hãy cho phép micro trong cài đặt trang web.',
-        'service-not-allowed': 'Dịch vụ nhận diện giọng nói đang bị trình duyệt chặn.',
-        'no-speech': 'Không nhận được giọng nói. Hãy thử nói gần micro hơn.',
-        'audio-capture': 'Không tìm thấy micro hoặc micro đang được ứng dụng khác sử dụng.',
+        'not-allowed': 'Chrome chưa được cấp quyền micro. Hãy mở quyền trang web và quyền micro Windows.',
+        'service-not-allowed': 'Dịch vụ nhận diện giọng nói bị trình duyệt hoặc mạng chặn.',
+        'audio-capture': 'Không mở được thiết bị micro. Hãy kiểm tra micro laptop hoặc ứng dụng đang sử dụng thiết bị.',
+        'no-speech': 'Chưa nhận được tiếng nói. Hãy nói rõ và thử lại.',
         'network': 'Không kết nối được dịch vụ nhận diện giọng nói. Hãy kiểm tra Internet.',
-        'aborted': 'Đã dừng nhận diện giọng nói.'
+        'aborted': 'Nhận diện giọng nói đã bị dừng.',
+        'language-not-supported': 'Dịch vụ không hỗ trợ ngôn ngữ tiếng Việt trên cấu hình hiện tại.'
       };
-      searchStatus.textContent = map[event.error] || `Lỗi nhận diện giọng nói: ${event.error}`;
-      setListeningUI(false);
+      stopListening();
+      searchStatus.textContent = map[event.error] || ('Lỗi nhận diện: ' + event.error);
+      console.error('SpeechRecognition error:', event.error, event.message || '');
     };
 
-    recognition.onend = () => setListeningUI(false);
+    recognition.onend = () => {
+      setListeningUI(false);
+    };
   } else {
-    micBtn.disabled = true;
-    micBtn.title = 'Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge phiên bản mới.';
+    micBtn.title = 'Trình duyệt không hỗ trợ tìm kiếm giọng nói';
   }
 
-  
-micBtn.addEventListener('click', () => {
-    if (!originalHtml) {
-        searchStatus.textContent = 'Vui lòng mở tệp Word trước';
-        return;
-    }
+  micCheckBtn.addEventListener('click', checkMicrophone);
 
+  micBtn.addEventListener('click', () => {
+    if (!originalHtml) return;
     if (!recognition) {
-        searchStatus.textContent =
-            'Trình duyệt không hỗ trợ nhận diện giọng nói';
-        return;
+      searchStatus.textContent = 'Trình duyệt không hỗ trợ nhận diện giọng nói';
+      return;
     }
-
     if (!window.isSecureContext) {
-        searchStatus.textContent =
-            'Trang cần được mở bằng HTTPS';
-        return;
+      searchStatus.textContent = 'Cần mở trang bằng HTTPS hoặc localhost';
+      return;
     }
-
     if (isListening) {
-        stopListening();
-        return;
+      stopListening();
+      return;
     }
-
     try {
-        searchStatus.textContent = 'Đang khởi động micro...';
-        recognition.start();
+      // Không gọi getUserMedia ở đây: SpeechRecognition tự yêu cầu quyền khi cần.
+      searchStatus.textContent = 'Đang khởi động nhận diện tiếng Việt…';
+      recognition.start();
     } catch (err) {
-        console.error('Micro error:', err);
-
-        if (err.name === 'InvalidStateError') {
-            searchStatus.textContent =
-                'Micro đang khởi động, vui lòng thử lại';
-        } else if (err.name === 'NotAllowedError') {
-            searchStatus.textContent =
-                'Chrome chưa được cấp quyền sử dụng micro';
-        } else {
-            searchStatus.textContent =
-                'Không thể khởi động micro: ' + err.name;
-        }
+      console.error('SpeechRecognition start error:', err);
+      searchStatus.textContent = err.name === 'InvalidStateError'
+        ? 'Micro đang khởi động, vui lòng đợi một chút rồi thử lại'
+        : 'Không khởi động được nhận diện giọng nói: ' + (err.name || 'lỗi không xác định');
     }
-});
-
+  });
 
   function escapeRegExp(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
