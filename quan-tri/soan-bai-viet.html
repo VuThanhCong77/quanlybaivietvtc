@@ -628,6 +628,207 @@ main.trang-bai-viet {
     display: block !important;
 }
 
+/* THANH TÌM KIẾM & GIỌNG NÓI */
+.search-box-wrapper {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    margin-bottom: 12px !important;
+}
+
+.search-box-wrapper input {
+    width: 100% !important;
+    padding: 9px 96px 9px 14px !important;
+    border: 1px solid #d0d7de !important;
+    border-radius: 25px !important;
+    font-size: 13px !important;
+    outline: none !important;
+    transition: all 0.2s !important;
+}
+
+.search-box-wrapper input:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15) !important;
+}
+
+.search-actions {
+    position: absolute !important;
+    right: 6px !important;
+    display: flex !important;
+    gap: 4px !important;
+}
+
+.btn-search-icon {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: transparent !important;
+    color: #555 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    transition: all 0.2s !important;
+}
+
+.btn-search-icon:hover {
+    background: #e9ecef !important;
+    color: #0d6efd !important;
+}
+
+.btn-search-icon.listening {
+    background: #dc3545 !important;
+    color: #fff !important;
+    animation: pulse-mic 1.2s infinite !important;
+}
+
+@keyframes pulse-mic {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+.search-status {
+    font-size: 12px !important;
+    color: #666 !important;
+    margin-bottom: 10px !important;
+    display: none;
+}
+
+.search-results-box {
+    max-height: 320px !important;
+    overflow-y: auto !important;
+    margin-bottom: 15px !important;
+    border-bottom: 1px dashed #d0d7de !important;
+    padding-bottom: 10px !important;
+    display: none;
+}
+
+/* TÌM KIẾM NỘI DUNG TRONG BÀI VIẾT */
+.in-article-search {
+    background: #f8fbff !important;
+    border: 1px solid #cfe2ff !important;
+    border-radius: 10px !important;
+    padding: 12px 14px !important;
+    margin: 14px 0 18px !important;
+}
+.in-article-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+.in-article-input-wrap {
+    position: relative !important;
+    flex: 1 1 240px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.in-article-input-wrap input {
+    width: 100% !important;
+    padding: 8px 64px 8px 12px !important;
+    border: 1px solid #b6d4fe !important;
+    border-radius: 20px !important;
+    font-size: 13px !important;
+    background: #fff !important;
+    outline: none !important;
+}
+.in-article-input-wrap input:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15) !important;
+}
+.in-article-actions {
+    position: absolute !important;
+    right: 6px !important;
+    display: flex !important;
+    gap: 4px !important;
+}
+.btn-in-icon {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: transparent !important;
+    color: #495057 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+}
+.btn-in-icon:hover {
+    background: #e9ecef !important;
+    color: #0d6efd !important;
+}
+.btn-in-icon.listening {
+    background: #dc3545 !important;
+    color: #fff !important;
+    animation: pulse-mic 1.2s infinite !important;
+}
+.in-article-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+    color: #495057 !important;
+}
+.btn-in-nav {
+    border: 1px solid #ced4da !important;
+    background: #fff !important;
+    color: #333 !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+}
+.btn-in-nav:hover {
+    background: #e9ecef !important;
+}
+.in-article-status {
+    font-size: 12px !important;
+    color: #555 !important;
+    margin-top: 6px !important;
+    min-height: 16px !important;
+}
+.in-article-snippets {
+    display: none;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+    max-height: 210px !important;
+    overflow-y: auto !important;
+}
+.snippet-item {
+    text-align: left !important;
+    width: 100% !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #fff !important;
+    border-radius: 8px !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    color: #222 !important;
+    cursor: pointer !important;
+    line-height: 1.4 !important;
+}
+.snippet-item:hover, .snippet-item.active {
+    border-color: #0d6efd !important;
+    background: #eef5ff !important;
+}
+mark.vtc-hit {
+    background: #ffe066 !important;
+    color: #111 !important;
+    padding: 1px 2px !important;
+    border-radius: 2px !important;
+    scroll-margin-top: 90px !important;
+}
+mark.vtc-hit.current {
+    background: #ff922b !important;
+    color: #fff !important;
+    outline: 2px solid #d9480f !important;
+}
+
 /* CHUYỂN THÀNH 1 CỘT TRÊN ĐIỆN THOẠI */
 @media (max-width: 992px) {
     .bai-viet-layout { 
@@ -638,7 +839,6 @@ main.trang-bai-viet {
         position: static !important; 
     }
 }
-
 </style>
 </head>
 
@@ -668,6 +868,29 @@ main.trang-bai-viet {
       </div>
     </header>
 
+    <div class="in-article-search" id="inArticleSearchBox">
+      <div class="in-article-bar">
+        <div class="in-article-input-wrap">
+          <input type="text" id="articleSearchInput" placeholder="Tìm nhanh đoạn/từ trong bài viết (hoặc bấm mic)...">
+          <div class="in-article-actions">
+            <button type="button" id="btnArticleClear" class="btn-in-icon" title="Xóa tô sáng" style="display:none;">
+              <i class="fas fa-times"></i>
+            </button>
+            <button type="button" id="btnArticleVoice" class="btn-in-icon" title="Tìm trong bài bằng giọng nói">
+              <i class="fas fa-microphone"></i>
+            </button>
+          </div>
+        </div>
+        <div class="in-article-nav">
+          <span id="articleMatchCount">0/0</span>
+          <button type="button" id="btnArticlePrev" class="btn-in-nav" title="Kết quả trước"><i class="fas fa-chevron-up"></i></button>
+          <button type="button" id="btnArticleNext" class="btn-in-nav" title="Kết quả tiếp"><i class="fas fa-chevron-down"></i></button>
+        </div>
+      </div>
+      <div id="articleSearchStatus" class="in-article-status"></div>
+      <div id="articleSearchSnippets" class="in-article-snippets"></div>
+    </div>
+
     <article class="noi-dung-bai-viet" id="readingContent">
       ${content}
     </article>
@@ -690,8 +913,28 @@ main.trang-bai-viet {
     </section>
   </div>
 
-  <!-- CỘT PHẢI: SIDEBAR 8 BÀI VIẾT MỚI NHẤT -->
+  <!-- CỘT PHẢI: TÌM KIẾM & SIDEBAR 8 BÀI VIẾT MỚI NHẤT -->
   <aside class="bai-viet-sidebar">
+    <div class="widget-bai-viet" style="margin-bottom: 20px;">
+      <h3 class="widget-title"><i class="fas fa-search"></i> Tìm kiếm bài viết</h3>
+      <div class="search-box-wrapper">
+        <input type="text" id="postSearchInput" placeholder="Nhập từ khóa hoặc nói...">
+        <div class="search-actions">
+          <button type="button" id="btnClearSearch" class="btn-search-icon" title="Xóa từ khóa" style="display:none;">
+            <i class="fas fa-times"></i>
+          </button>
+          <button type="button" id="btnVoiceSearch" class="btn-search-icon" title="Tìm bằng giọng nói">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button type="button" id="btnDoSearch" class="btn-search-icon" title="Tìm kiếm">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+      <div id="searchStatus" class="search-status"></div>
+      <div id="searchResults" class="danh-sach-sidebar search-results-box"></div>
+    </div>
+
     <div class="widget-bai-viet">
       <h3 class="widget-title"><i class="fas fa-newspaper"></i> Bài viết mới nhất</h3>
       <div id="sidebar-bai-viet-moi" class="danh-sach-sidebar">
@@ -751,6 +994,175 @@ async function loadComponent(id, file){
     }catch(e){ console.log(e); }
 }
 
+let tatCaBaiVietCache = [];
+
+function chuanHoaTiengViet(str) {
+    if (!str) return "";
+    return str.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+}
+
+function escapeAttr(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+function taoHtmlItemSidebar(baiViet) {
+    let fullUrl = baiViet.url || "#";
+    if (!fullUrl.startsWith("http")) {
+        fullUrl = "https://vuthanhcong77.github.io/quanlybaivietvtc/" + fullUrl.replace(/^\\//, "");
+    }
+    let fullImg = baiViet.image || "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/anh-nen.webp";
+    if (!fullImg.startsWith("http")) {
+        fullImg = "https://vuthanhcong77.github.io/quanlybaivietvtc/" + fullImg.replace(/^\\//, "");
+    }
+    const safeTitle = escapeAttr(baiViet.title);
+    return \`
+        <a href="\${fullUrl}" class="item-sidebar" title="\${safeTitle}">
+            <img src="\${fullImg}" alt="\${safeTitle}" loading="lazy" onerror="this.src='https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/anh-nen.webp'">
+            <div class="info-sidebar">
+                <h4>\${baiViet.title}</h4>
+                <span class="date-sidebar">📅 \${baiViet.date || ''}</span>
+            </div>
+        </a>
+    \`;
+}
+
+function thucHienTimKiem() {
+    const input = document.getElementById("postSearchInput");
+    const status = document.getElementById("searchStatus");
+    const resultsBox = document.getElementById("searchResults");
+    const btnClear = document.getElementById("btnClearSearch");
+    if (!input || !resultsBox || !status) return;
+
+    const rawKeyword = input.value.trim();
+    if (btnClear) {
+        btnClear.style.display = rawKeyword ? "flex" : "none";
+    }
+
+    if (!rawKeyword) {
+        status.style.display = "none";
+        resultsBox.style.display = "none";
+        resultsBox.innerHTML = "";
+        return;
+    }
+
+    const keyword = chuanHoaTiengViet(rawKeyword);
+    const ketQua = tatCaBaiVietCache.filter(item => {
+        const t = chuanHoaTiengViet(item.title);
+        const d = chuanHoaTiengViet(item.desc);
+        const c = Array.isArray(item.category) ? chuanHoaTiengViet(item.category.join(" ")) : "";
+        return t.includes(keyword) || d.includes(keyword) || c.includes(keyword);
+    });
+
+    status.style.display = "block";
+    resultsBox.style.display = "flex";
+
+    if (ketQua.length === 0) {
+        status.innerHTML = 'Không tìm thấy bài viết cho: <strong>"' + escapeAttr(rawKeyword) + '"</strong>';
+        resultsBox.innerHTML = "";
+        return;
+    }
+
+    status.innerHTML = 'Tìm thấy <strong>' + ketQua.length + '</strong> kết quả:';
+    resultsBox.innerHTML = ketQua.slice(0, 15).map(taoHtmlItemSidebar).join("");
+}
+
+function khoiTaoTimKiem() {
+    const input = document.getElementById("postSearchInput");
+    const btnSearch = document.getElementById("btnDoSearch");
+    const btnClear = document.getElementById("btnClearSearch");
+    const btnVoice = document.getElementById("btnVoiceSearch");
+    const status = document.getElementById("searchStatus");
+
+    if (input) {
+        input.addEventListener("input", thucHienTimKiem);
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") thucHienTimKiem();
+        });
+    }
+    if (btnSearch) {
+        btnSearch.addEventListener("click", thucHienTimKiem);
+    }
+    if (btnClear && input) {
+        btnClear.addEventListener("click", () => {
+            input.value = "";
+            thucHienTimKiem();
+            input.focus();
+        });
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (btnVoice && SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "vi-VN";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        let isRecognizing = false;
+
+        btnVoice.addEventListener("click", () => {
+            if (isRecognizing) {
+                recognition.stop();
+                return;
+            }
+            try {
+                recognition.start();
+            } catch (e) {
+                isRecognizing = false;
+                btnVoice.classList.remove("listening");
+            }
+        });
+
+        recognition.onstart = () => {
+            isRecognizing = true;
+            btnVoice.classList.add("listening");
+            if (status) {
+                status.style.display = "block";
+                status.innerText = "🎤 Đang lắng nghe... Bấm mic lần nữa để dừng.";
+            }
+        };
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            if (input) {
+                input.value = transcript;
+                thucHienTimKiem();
+            }
+        };
+
+        recognition.onerror = (event) => {
+            isRecognizing = false;
+            btnVoice.classList.remove("listening");
+            if (!status) return;
+            status.style.display = "block";
+            if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+                status.innerText = "Trình duyệt đang chặn micro. Hãy cấp quyền mic (cần HTTPS).";
+            } else if (event.error === "no-speech") {
+                status.innerText = "Không nghe thấy giọng nói. Vui lòng thử lại!";
+            } else {
+                status.innerText = "Không nhận diện được giọng nói. Vui lòng thử lại!";
+            }
+        };
+
+        recognition.onend = () => {
+            isRecognizing = false;
+            btnVoice.classList.remove("listening");
+        };
+    } else if (btnVoice) {
+        btnVoice.title = "Trình duyệt không hỗ trợ giọng nói";
+        btnVoice.style.opacity = "0.4";
+        btnVoice.style.cursor = "not-allowed";
+    }
+}
+
 async function taiBaiVietMoiNhatSidebar() {
     const container = document.getElementById("sidebar-bai-viet-moi");
     if (!container) return;
@@ -761,6 +1173,7 @@ async function taiBaiVietMoiNhatSidebar() {
         if(!response.ok) throw new Error("Lỗi HTTP: " + response.status);
         
         const danhSach = await response.json();
+        tatCaBaiVietCache = danhSach;
 
         const parseDate = (str) => {
             if (!str) return 0;
@@ -781,38 +1194,237 @@ async function taiBaiVietMoiNhatSidebar() {
             return;
         }
 
-        container.innerHTML = baiVietMoiNhat.map(baiViet => {
-            let fullUrl = baiViet.url || "#";
-            if (!fullUrl.startsWith("http")) {
-                fullUrl = "https://vuthanhcong77.github.io/quanlybaivietvtc/" + fullUrl.replace(/^\\//, "");
-            }
-            
-            let fullImg = baiViet.image || "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/anh-nen.webp";
-            if (!fullImg.startsWith("http")) {
-                fullImg = "https://vuthanhcong77.github.io/quanlybaivietvtc/" + fullImg.replace(/^\\//, "");
-            }
-
-            return \`
-                <a href="\${fullUrl}" class="item-sidebar" title="\${baiViet.title.replace(/"/g, '&quot;')}">
-                    <img src="\${fullImg}" alt="\${baiViet.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/anh-nen.webp'">
-                    <div class="info-sidebar">
-                        <h4>\${baiViet.title}</h4>
-                        <span class="date-sidebar">📅 \${baiViet.date}</span>
-                    </div>
-                </a>
-            \`;
-        }).join("");
+        container.innerHTML = baiVietMoiNhat.map(taoHtmlItemSidebar).join("");
     } catch (error) {
         console.error("Lỗi tải bài viết mới nhất cho Sidebar:", error);
         container.innerHTML = '<p style="font-size:12px; color:#c92a2a;">Không thể tải danh sách bài viết.</p>';
     }
 }
 
+let articleHits = [];
+let currentHitIdx = -1;
+
+function xoaToSangNoiDung() {
+    const container = document.getElementById("readingContent");
+    if (!container) return;
+    const marks = container.querySelectorAll("mark.vtc-hit");
+    marks.forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+    });
+    articleHits = [];
+    currentHitIdx = -1;
+}
+
+function buildNormalizedIndexMap(text) {
+    // Map each char in normalized string back to original text index range
+    let norm = "";
+    const map = [];
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const parts = ch.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+        for (let k = 0; k < parts.length; k++) {
+            norm += parts[k];
+            map.push([i, i + 1]);
+        }
+    }
+    return { norm, map };
+}
+
+function nhayDenKetQua(idx) {
+    if (!articleHits.length) return;
+    currentHitIdx = ((idx % articleHits.length) + articleHits.length) % articleHits.length;
+    articleHits.forEach((el, i) => el.classList.toggle("current", i === currentHitIdx));
+    const target = articleHits[currentHitIdx];
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    const counter = document.getElementById("articleMatchCount");
+    if (counter) counter.textContent = (currentHitIdx + 1) + "/" + articleHits.length;
+
+    const snippets = document.querySelectorAll("#articleSearchSnippets .snippet-item");
+    snippets.forEach((btn, i) => btn.classList.toggle("active", i === currentHitIdx));
+}
+
+function timTrongBaiViet() {
+    const input = document.getElementById("articleSearchInput");
+    const btnClear = document.getElementById("btnArticleClear");
+    const counter = document.getElementById("articleMatchCount");
+    const status = document.getElementById("articleSearchStatus");
+    const snippetsBox = document.getElementById("articleSearchSnippets");
+    const container = document.getElementById("readingContent");
+    if (!input || !container) return;
+
+    xoaToSangNoiDung();
+    const raw = input.value.trim();
+    if (btnClear) btnClear.style.display = raw ? "inline-flex" : "none";
+
+    if (snippetsBox) {
+        snippetsBox.innerHTML = "";
+        snippetsBox.style.display = "none";
+    }
+
+    if (!raw) {
+        if (counter) counter.textContent = "0/0";
+        if (status) status.textContent = "";
+        return;
+    }
+
+    const needle = chuanHoaTiengViet(raw);
+    if (!needle) return;
+
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const p = node.parentElement;
+            if (!p || p.closest("script, style, mark.vtc-hit")) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    const rangesToWrap = [];
+    textNodes.forEach(node => {
+        const text = node.nodeValue;
+        const { norm, map } = buildNormalizedIndexMap(text);
+        let pos = 0;
+        const matches = [];
+        while (pos <= norm.length - needle.length) {
+            const found = norm.indexOf(needle, pos);
+            if (found === -1) break;
+            const start = map[found][0];
+            const end = map[found + needle.length - 1][1];
+            if (!matches.length || start >= matches[matches.length - 1][1]) {
+                matches.push([start, end]);
+            }
+            pos = found + needle.length;
+        }
+        if (matches.length) rangesToWrap.push({ node, matches });
+    });
+
+    rangesToWrap.forEach(({ node, matches }) => {
+        const text = node.nodeValue;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        matches.forEach(([start, end]) => {
+            if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
+            const mark = document.createElement("mark");
+            mark.className = "vtc-hit";
+            mark.textContent = text.slice(start, end);
+            frag.appendChild(mark);
+            articleHits.push(mark);
+            last = end;
+        });
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+    });
+
+    if (!articleHits.length) {
+        if (counter) counter.textContent = "0/0";
+        if (status) status.innerHTML = 'Không thấy cụm từ <strong>"' + escapeAttr(raw) + '"</strong> trong bài.';
+        return;
+    }
+
+    if (status) status.innerHTML = 'Tìm thấy <strong>' + articleHits.length + '</strong> vị trí — bấm đoạn bên dưới để nhảy nhanh:';
+    if (snippetsBox) {
+        snippetsBox.style.display = "flex";
+        articleHits.slice(0, 12).forEach((mark, i) => {
+            const block = mark.closest("p, h2, h3, h4, li, blockquote, div") || mark.parentElement;
+            const fullText = (block ? block.innerText : mark.textContent).replace(/\s+/g, " ").trim();
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "snippet-item";
+            btn.innerHTML = '<strong>#' + (i + 1) + '</strong> ' + escapeAttr(fullText.slice(0, 140)) + (fullText.length > 140 ? "..." : "");
+            btn.addEventListener("click", () => nhayDenKetQua(i));
+            snippetsBox.appendChild(btn);
+        });
+    }
+
+    nhayDenKetQua(0);
+}
+
+function khoiTaoTimTrongBai() {
+    const input = document.getElementById("articleSearchInput");
+    const btnClear = document.getElementById("btnArticleClear");
+    const btnPrev = document.getElementById("btnArticlePrev");
+    const btnNext = document.getElementById("btnArticleNext");
+    const btnVoice = document.getElementById("btnArticleVoice");
+    const status = document.getElementById("articleSearchStatus");
+
+    if (input) {
+        input.addEventListener("input", timTrongBaiViet);
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                if (!articleHits.length) timTrongBaiViet();
+                else nhayDenKetQua(e.shiftKey ? currentHitIdx - 1 : currentHitIdx + 1);
+            }
+        });
+    }
+    if (btnClear && input) {
+        btnClear.addEventListener("click", () => {
+            input.value = "";
+            timTrongBaiViet();
+            input.focus();
+        });
+    }
+    if (btnPrev) btnPrev.addEventListener("click", () => nhayDenKetQua(currentHitIdx - 1));
+    if (btnNext) btnNext.addEventListener("click", () => nhayDenKetQua(currentHitIdx + 1));
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (btnVoice && SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "vi-VN";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        let isListening = false;
+
+        btnVoice.addEventListener("click", () => {
+            if (isListening) {
+                recognition.stop();
+                return;
+            }
+            try { recognition.start(); } catch (e) { isListening = false; }
+        });
+        recognition.onstart = () => {
+            isListening = true;
+            btnVoice.classList.add("listening");
+            if (status) status.textContent = "🎤 Đang nghe từ khóa cần tìm trong bài...";
+        };
+        recognition.onresult = (event) => {
+            const text = event.results[0][0].transcript;
+            if (input) {
+                input.value = text;
+                timTrongBaiViet();
+            }
+        };
+        recognition.onerror = (event) => {
+            isListening = false;
+            btnVoice.classList.remove("listening");
+            if (status) {
+                status.textContent = (event.error === "not-allowed" || event.error === "service-not-allowed")
+                    ? "Trình duyệt đang chặn micro (cần HTTPS)."
+                    : "Không nhận diện được giọng nói, hãy thử lại.";
+            }
+        };
+        recognition.onend = () => {
+            isListening = false;
+            btnVoice.classList.remove("listening");
+        };
+    } else if (btnVoice) {
+        btnVoice.style.opacity = "0.4";
+        btnVoice.style.cursor = "not-allowed";
+    }
+}
+
 window.addEventListener("load", () => {
     loadComponent("menu", "https://vuthanhcong77.github.io/quanlybaivietvtc/thanh-phan/menu.html");
     taiBaiVietMoiNhatSidebar();
+    khoiTaoTimKiem();
+    khoiTaoTimTrongBai();
 });
-
 ${closeScript}
 
 <\/body>
