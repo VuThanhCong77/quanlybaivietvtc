@@ -76,6 +76,7 @@ body{
     margin:0;
     font-size:20px;
     font-weight:700;
+    padding:12px;
 }
 .header p{
     margin:4px 0 0;
@@ -398,7 +399,7 @@ Tác giả: Vũ Thành Công + AI
 Đang tải...
 </div>
 </div>
-<input id="search" class="search" type="search" placeholder="🔍 Tìm kiếm bài hát...">
+<input id="search" class="search" type="search" placeholder="🔍 Tìm kiếm điều muốn nghe...">
 <div id="songList" class="song-list">
 <div class="loading">
 ⏳ Đang tải danh sách MP3...
@@ -643,7 +644,7 @@ async function loadSongs(){
         status.textContent =
             "✓ Đã tải " +
             songs.length +
-            " bài hát";
+            " nội dung";
     }catch(error){
         console.error(error);
         songName.textContent =
