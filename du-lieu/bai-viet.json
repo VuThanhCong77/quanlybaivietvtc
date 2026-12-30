@@ -1,19 +1,35 @@
 [
   {
-  "id": "quy-trinh-kiem-tra-giam-sat-thi-hanh-ky-luat-dang-giai-quyet-to-cao-khieu-nai-ky-luat-dang-cua-cap-uy",
-  "title": "Quy trình kiểm tra, giám sát, thi hành kỷ luật đảng, giải quyết tố  cáo, khiếu nại kỷ luật đảng của cấp ủy",
-  "desc": "Kèm theo Quyết định số 662-QĐ/TW, ngày 16/11/2026 của Ban Bí thư ban hành  ban hành quy trình kiểm tra, giám sát, thi hành kỷ luật đảng, giải quyết tố  cáo, khiếu nại kỷ luật đảng của cấp ủy tỉnh và tương đương đến trực thuộc cơ sở thay thế Quyết định số 89-QĐ/TW, ngày 01/12/2022 ",
-  "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/xay-dung-dang.webp",
-  "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/quy-trinh-kiem-tra-giam-sat-thi-hanh-ky-luat-dang-giai-quyet-to-cao-khieu-nai-ky-luat-dang-cua-cap-uy.html",
-  "date": "30-12-2026",
-  "author": "Vũ Thành Công",
-  "scheduledTime": "",
-  "category": [
-    "Kiểm tra"
-  ],
-  "featured": true,
-  "views": 0
-},
+    "id": "doc-lap-dan-toc-gan-lien-voi-chu-nghia-xa-hoi-su-lua-chon-tu-lich-su-va-thuc-tien",
+    "title": "Độc lập dân tộc gắn liền với chủ nghĩa xã hội – Sự lựa chọn từ lịch sử và thực tiễn",
+    "desc": "Độc lập dân tộc và chủ nghĩa xã hội là hai mục tiêu có mối quan hệ chặt chẽ trong đường lối cách mạng Việt Nam. Từ những năm tháng tìm đường cứu nước, qua các cuộc đấu tranh giành độc lập, thống nhất đất nước đến công cuộc đổi mới và hội nhập quốc tế, sự lựa chọn ấy đã được đặt ra, bổ sung và kiểm nghiệm qua thực tiễn lịch sử. Nhận thức đầy đủ mối quan hệ này có ý nghĩa quan trọng trong việc củng cố niềm tin, xác định trách nhiệm và định hướng hành động trong giai đoạn hiện nay.",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/doc-lap-dan-toc.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/doc-lap-dan-toc-gan-lien-voi-chu-nghia-xa-hoi-su-lua-chon-tu-lich-su-va-thuc-tien.html",
+    "date": "30-12-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+      "Xây dựng Đảng",
+      "Bảo vệ nền tảng tư tưởng của Đảng"
+    ],
+    "featured": true,
+    "views": 0
+  },
+  {
+    "id": "quy-trinh-kiem-tra-giam-sat-thi-hanh-ky-luat-dang-giai-quyet-to-cao-khieu-nai-ky-luat-dang-cua-cap-uy",
+    "title": "Quy trình kiểm tra, giám sát, thi hành kỷ luật đảng, giải quyết tố  cáo, khiếu nại kỷ luật đảng của cấp ủy",
+    "desc": "Kèm theo Quyết định số 662-QĐ/TW, ngày 16/11/2026 của Ban Bí thư ban hành  ban hành quy trình kiểm tra, giám sát, thi hành kỷ luật đảng, giải quyết tố  cáo, khiếu nại kỷ luật đảng của cấp ủy tỉnh và tương đương đến trực thuộc cơ sở thay thế Quyết định số 89-QĐ/TW, ngày 01/12/2022 ",
+    "image": "https://vuthanhcong77.github.io/quanlybaivietvtc/tai-nguyen/anh/xay-dung-dang.webp",
+    "url": "https://vuthanhcong77.github.io/quanlybaivietvtc/bai-viet/chuyen-mon/quy-trinh-kiem-tra-giam-sat-thi-hanh-ky-luat-dang-giai-quyet-to-cao-khieu-nai-ky-luat-dang-cua-cap-uy.html",
+    "date": "30-12-2026",
+    "author": "Vũ Thành Công",
+    "scheduledTime": "",
+    "category": [
+      "Kiểm tra"
+    ],
+    "featured": true,
+    "views": 0
+  },
   {
     "id": "vi-sao-dang-cong-san-viet-nam-lua-chon-con-duong-di-len-chu-nghia-xa-hoi",
     "title": "Vì sao Đảng Cộng sản Việt Nam lựa chọn con đường đi lên chủ nghĩa xã hội?",
