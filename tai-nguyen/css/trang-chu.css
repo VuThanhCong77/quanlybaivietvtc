@@ -2414,3 +2414,30 @@ html[data-theme="dark"] .cot-banner .anh-tuyen-truyen {
     transition: none;
   }
 }
+
+/* ===== CHUYỂN ĐỘNG LOGO ===== */
+.album{
+    width:90px;
+    height:90px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:36px;
+    background:linear-gradient(135deg,#057483,#07596b);
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.album.playing{
+    animation:rotateDisk 8s linear infinite;
+}
+
+/* Định nghĩa hiệu ứng xoay tròn */
+@keyframes rotateDisk {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
