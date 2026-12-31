@@ -53,7 +53,7 @@ function render(){
             trangThai = "Đã qua";
             cls = "past";
         }
-        else if(diff <= 12){
+        else if(diff <= 0,15){
             trangThai = "⚠️ Sắp diễn ra";
             cls = "urgent";
             coCanhBao = true;
