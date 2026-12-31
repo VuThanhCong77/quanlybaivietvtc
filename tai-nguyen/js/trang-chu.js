@@ -934,3 +934,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 })();
 
+/* ==================================================
+   CHUYỂN ĐỘNG LOGO
+================================================== */
+   const album = document.getElementById('album');
+    
+    // Tự động thêm class "playing" để đĩa quay liên tục khi tải trang
+    album.classList.add('playing');
